@@ -154,6 +154,17 @@ its model here from the first commit rather than moving it later.
     column of 0.005 to 0.02 moves x by 0.003 to 0.007. So the aerosol is not the mend. The light
     scattered more than once is read next.
 
+    The third cause, the light scattered more than once, read the same day and the Reply with every
+    table carried in a9a607c. The term left out or scaled is a fit; the first order weighed by its
+    phase function instead of alike every way, the one physical change, lowers x by 0.004 to 0.010
+    and leaves 10 degrees down at 0.248, 0.003 outside the spread, and it moves the noon sky,
+    failing seven tests, so it is the paused noon mend. Ozone 1.2 times alone stands inside the
+    spread at the three measured points, 0.237 and 0.238 at 6 and x 0.244 at 10. Ruled the same day.
+    The mend is the ozone column as a setting in Dobson units, the default kept at 300, the
+    evenings' test giving the column of their place and date from a published measurement where one
+    is found, else 360 said as a fit; the phase-weighted first order stays paused and goes up as a
+    question with its tables.
+
 ## Verdicts
 
 1. **The disc's share is not exactly one on arm64.** Run 44341456796 of `1fc8aca` at 16:57 on
@@ -740,3 +751,34 @@ phase-weighted order, which is a mend of the paused noon sky's. The item stops h
 word: whether the column of 1.2 times, 360 Dobson units, is taken as the mend with a column read
 against a measured one, or the phase-weighted order is taken out of the pause with the seven tests it
 moves re-pinned.
+
+Item 7's mend, `Air.OzoneColumn`, a setting in Dobson units that scales the layer's absorption by
+its value over 300, the default kept so `Air.Earth` and every figure of the day are as they were.
+No measured column of Cherry Springs in July 2014 was found where it can be read without a login,
+the satellite archives asking for one, so the evenings' test takes 360 Dobson units, 1.2 times, as
+a fit and says so, not as a measurement. The light on a level surface by the sun's height, x and y,
+against the measured evenings:
+
+| Sun's height | measured | 300 Dobson units | 330 | 360 | 390 |
+|---|---|---|---|---|---|
+| 0 | 0.276, 0.295 | 0.283, 0.296 | 0.279, 0.292 | 0.275, 0.287 | 0.271, 0.282 |
+| 3 down | 0.262, 0.278 | 0.269, 0.272 | 0.264, 0.265 | 0.259, 0.258 | 0.254, 0.252 |
+| 6 down | 0.235, 0.242 | 0.249, 0.253 | 0.243, 0.246 | 0.237, 0.238 | 0.232, 0.231 |
+| 10 down | 0.216, | 0.256, 0.262 | 0.250, 0.254 | 0.244, 0.247 | 0.239, 0.240 |
+
+The fit is a trade and the test says where. At 360 the light at 6 down is within 0.005 of the mean
+in x and y where 300 missed by 0.014 and 0.011, and 10 down is 0.028 from the measured x, inside the
+spread of 0.029 where 300 was 0.040. It costs 3 down in y, 0.020 off where 300 was 0.006, so that
+bin's tolerance is 0.025 where the others are tightened from 0.02 to 0.01. A column of 330 holds the
+three measured bins within 0.013 and leaves 10 down 0.034 off, outside the spread; 360 is taken as
+ruled, and the review may choose 330 instead by changing one number. The failing test came first,
+the evenings' test at 0.01 reading 0.249 at 6 down against 0.235 before the setting. The cost on
+the CPU reference is none: a `SkyLight` took 548 to 639 ms to make at 300 and at 360 alike, the
+setting a multiply in `OzoneAt` and in the tables' ozone absorption, which a reader of the tables
+now takes scaled, and the tables hold what they held. Two tests are new, the column's scaling by
+band in `AirTests` and the tables' absorption in `SkyTablesTests`.
+
+The phase-weighted first order stays paused; it is the noon mend and moves seven tests. With the
+column at 360 it is the pair of the item's Reply, whose table is above: x and y within 0.006 at 6
+down and x 0.237 at 10, 0.021 from the measured, against 0.244 with the column alone. It needs the
+owner's word to come out of the pause.

@@ -119,6 +119,22 @@ public sealed record Air
     /// </summary>
     public Vector3 OzoneAbsorption { get; init; } = new(0.650e-6f, 1.881e-6f, 0.085e-6f);
 
+    /// <summary>
+    /// The ozone's column in Dobson units, 300 unless set, the column <see cref="OzoneAbsorption"/>
+    /// is the absorption of.
+    /// </summary>
+    /// <remarks>
+    /// The layer's absorption is scaled by this over 300, so a column of 360 absorbs 1.2 times as
+    /// much at every height and wavelength. The twilight's blue is light that crosses the layer
+    /// twice, so it shows the column more than the day does, and the evenings Spitschan, Aguirre,
+    /// Brainard and Sweeney measured are matched by 360 where Bruneton's 300 leaves the light at 6
+    /// degrees down 0.014 too red in x.
+    /// </remarks>
+    public float OzoneColumn { get; init; } = ReferenceOzoneColumn;
+
+    // The column in Dobson units the stored absorption is the absorption of, Bruneton's.
+    internal const float ReferenceOzoneColumn = 300;
+
     /// <summary>The height in meters the ozone's layer starts at, 10 km unless set.</summary>
     public float OzoneBottom { get; init; } = 10_000;
 
@@ -174,7 +190,7 @@ public sealed record Air
     /// How much of the light the ozone absorbs a meter at <paramref name="altitude"/> meters, at
     /// each wavelength.
     /// </summary>
-    public Vector3 OzoneAt(float altitude) => OzoneAbsorption * MathF.Max(0, 1 - MathF.Abs(2 * (altitude - OzoneBottom) / OzoneWidth - 1));
+    public Vector3 OzoneAt(float altitude) => OzoneAbsorption * (OzoneColumn / ReferenceOzoneColumn) * MathF.Max(0, 1 - MathF.Abs(2 * (altitude - OzoneBottom) / OzoneWidth - 1));
 
     /// <summary>
     /// How much of the light the air takes out a meter at <paramref name="altitude"/> meters,

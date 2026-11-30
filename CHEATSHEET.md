@@ -22,6 +22,7 @@ Vector3 AerosolAlbedo { get; init; }                     // The share of the lig
 float AerosolScaleHeight { get; init; }                  // The height in meters over which the aerosols thin to a share of 1/e, 1,200 for the Earth
 float AerosolAnisotropy { get; init; }                   // How strongly the aerosols scatter forward, from -1 for all of the light back the way it came to 1 for all of it on, as Cornette and Shanks's phase function takes it
 Vector3 OzoneAbsorption { get; init; }                   // How much of the light the ozone absorbs a meter in the middle of its layer, at each wavelength, unless set the absorption Bruneton's precomputed atmospheric scattering of 2017 gives a column of 300 Dobson units
+float OzoneColumn { get; init; }                         // The ozone's column in Dobson units, 300 unless set, the column OzoneAbsorption is the absorption of
 float OzoneBottom { get; init; }                         // The height in meters the ozone's layer starts at, 10 km unless set
 float OzoneWidth { get; init; }                          // The ozone layer's depth in meters, densest halfway up it, 30 km unless set
 Vector3 GroundAlbedo { get; init; }                      // The share of the light the ground returns at each wavelength, scattered evenly

@@ -84,7 +84,7 @@ public sealed class SkyLaneTables
         RayleighScattering = air.RayleighScattering;
         AerosolExtinction = air.AerosolsAt(0);
         AerosolAlbedo = air.AerosolAlbedo;
-        OzoneAbsorption = air.OzoneAbsorption;
+        OzoneAbsorption = air.OzoneAbsorption * (air.OzoneColumn / Air.ReferenceOzoneColumn);
         GroundAlbedo = air.GroundAlbedo;
         // The matrix's columns are each band's light alone turned into linear sRGB.
         var (r, g, b) = (bands.ToLinearSrgb(index, Vector3.UnitX), bands.ToLinearSrgb(index, Vector3.UnitY), bands.ToLinearSrgb(index, Vector3.UnitZ));

@@ -78,4 +78,27 @@ public class AirTests
         Assert.Equal(1, Earth.WithTurbidity(0.5f).Turbidity, 0.0001f);
         Assert.Equal(0, Earth.WithTurbidity(1).AerosolExtinction);
     }
+
+    [Fact]
+    public void The_Ozone_Column_Scales_The_Layers_Absorption_From_300_Dobson_Units()
+    {
+        // The Earth's 300 Dobson units are the absorption as it is set, and a column of 360 takes
+        // 1.2 times as much of the light at every height, a column of none nothing, the optical
+        // depth straight up with it.
+        Assert.Equal(300, Earth.OzoneColumn);
+        var evening = Earth with { OzoneColumn = 360 };
+        foreach (var altitude in new[] { 5_000f, 10_000f, 25_000f, 32_000f })
+            Assert.Equal((Earth.OzoneAt(altitude) * 1.2f).Y, evening.OzoneAt(altitude).Y, 1e-10f);
+        Assert.Equal(Vector3.Zero, (Earth with { OzoneColumn = 0 }).OzoneAt(25_000));
+        // Read by band, as the sky takes it, a column's extra 0.2 is the layer's depth over again.
+        var spectrum = Spectrum.Light;
+        for (var lane = 0; lane < spectrum.Lanes; lane++)
+        {
+            var (day, dusk) = (Earth.Lane(spectrum, lane), evening.Lane(spectrum, lane));
+            var (before, after) = (Depth(day.Transmittance(0, 1)), Depth(dusk.Transmittance(0, 1)));
+            var extra = day.OzoneAbsorption * day.OzoneWidth / 2 * 0.2f;
+            for (var i = 0; i < 3; i++)
+                Assert.InRange((after[i] - before[i]) / extra[i], 0.98f, 1.02f);
+        }
+    }
 }

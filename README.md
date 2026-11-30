@@ -21,7 +21,7 @@ module.
 
 | Type | Gives |
 |---|---|
-| `Air` | The air as data, the planet's radius, the molecules' scattering, the aerosols' extinction and the ozone's absorption with their heights, the ground's albedo, and the transmittance along a way through it. `Air.Earth` is the Earth's air on a clear day, a real column of ozone, 300 Dobson units, `Air.ContinentalAverage` an ordinary day's, and `WithTurbidity` sets its haze |
+| `Air` | The air as data, the planet's radius, the molecules' scattering, the aerosols' extinction and the ozone's absorption with their heights, the ground's albedo, and the transmittance along a way through it. `Air.Earth` is the Earth's air on a clear day, a real column of ozone, 300 Dobson units, which `OzoneColumn` sets in Dobson units for another place and day, `Air.ContinentalAverage` an ordinary day's, and `WithTurbidity` sets its haze |
 | `Sun` | The sun's light outside the air, 133,800 lux in its measured spectrum's color, and `Sun.At`, its lux, color and color temperature at the ground for its height over the horizon, with its disc's size, its luminance and the share of it above the horizon, and `Sun.Through` for a light of another strength or color |
 | `SkyLight` | The sky's luminance along a way and its illuminance on a level surface, the sun's light scattered once and more than once, in candelas a square meter and lux, with the illuminance at the ground read from a table in microseconds |
 | `SkyTables` and `SkyLaneTables` | A made `SkyLight`'s tables as a read-only view, each lane's transmittance, light scattered more than once and ground table with its sizes and axes, the air's coefficients in its bands and the matrix that turns its bands into linear sRGB, for a sky drawn on a GPU |
@@ -161,7 +161,7 @@ table holds three floats a cell, one a band, row after row. For each lane, the l
   altitude `|p| - R` and its up `p / |p|`, and the sun's cosine there `up . s`.
 - The air at an altitude `y`, `y` held at 0 at least in the exponentials. The molecules scatter
   `RayleighScattering e^(-y / RayleighScaleHeight)` and the aerosols take out `AerosolExtinction
-  e^(-y / AerosolScaleHeight)`, scattering `AerosolAlbedo` of it; the ozone absorbs `OzoneAbsorption
+  e^(-y / AerosolScaleHeight)`, scattering `AerosolAlbedo` of it; the ozone absorbs `OzoneAbsorption (OzoneColumn / 300)
   max(0, 1 - |2 (y - OzoneBottom) / OzoneWidth - 1|)`; the extinction is the three's sum.
 - The phases, with `c = v . s` and `g` the `AerosolAnisotropy`: the molecules' `3 (1 + c^2) / (16
   pi)`, and the aerosols' Cornette and Shanks `3 (1 - g^2) (1 + c^2) / (8 pi (2 + g^2) b^1.5)` with

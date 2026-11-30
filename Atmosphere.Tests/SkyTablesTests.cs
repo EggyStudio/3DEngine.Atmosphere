@@ -55,6 +55,16 @@ public class SkyTablesTests
 
     // The README's march, step by step, from the public view alone, lit by the sun or, where a
     // light is given, by that light in each lane's bands in place of the sun's.
+    [Fact]
+    public void The_Tables_Hold_The_Ozone_Absorption_Of_The_Air_Column()
+    {
+        // The tables carry the absorption the column sets, not the 300 Dobson units it is the
+        // absorption of, so a reader of them takes the ozone the sky was made with.
+        var (earth, evening) = (Skies.Earth.Tables, Skies.Of(Air.Earth with { OzoneColumn = 360 }).Tables);
+        for (var i = 0; i < earth.Lanes.Count; i++)
+            Assert.Equal(earth.Lanes[i].OzoneAbsorption.Y * 1.2f, evening.Lanes[i].OzoneAbsorption.Y, 1e-10f);
+    }
+
     private static Vector3 Read(SkyTables tables, Vector3 v, Vector3 s, float h, Func<SkyLaneTables, Vector3>? by = null)
     {
         var sum = Vector3.Zero;
