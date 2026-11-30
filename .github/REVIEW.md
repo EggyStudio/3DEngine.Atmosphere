@@ -128,6 +128,32 @@ its model here from the first commit rather than moving it later.
     session is started again in the new one, and the repository on GitHub is renamed by the review
     once the commit is up.
 
+7. **The nautical twilight's blue gap.** Chosen on 2026-11-30 from the Handoff and the ozone
+    reading, which closed the ozone's amount and its layer's height as causes, x closing as y opens.
+    The item reads the three causes left untried, each alone with nothing else changed, in one
+    scratch run a cause with its table in the Reply. They are the cross-section's temperature, the
+    stratosphere's aerosol, and the light scattered more than once taken alike every way, at 6, 8,
+    10 and 12 degrees down against the measured evenings' x 0.235 and y 0.242 at 6 and x 0.216 at 10
+    with their spread of 0.029. The cause that closes x within the spread with y held becomes the
+    mend in one commit, with its cost on the CPU reference and the suite green on the three systems;
+    where none does alone, the Reply says which pair to try and the item stops there for the
+    review's word. The noon sky's OPAC phase fit and its multiple-scattering mends stay paused.
+
+    The first cause, the cross-section's temperature, read on 2026-11-30 by a scratch run not
+    committed. The band cross-sections scaled by the published 193 to 293 K data's ratio to 233 K
+    with 550 nm held move x and y by 0.001 at most at every elevation, the Chappuis band moving
+    under 5 percent over the range, so the temperature is not the gap. The stratosphere's aerosol is
+    read next.
+
+    The second cause, the stratosphere's aerosol, read the same day by a scratch run not committed
+    and reverted. A non-absorbing tent layer from 14 to 26 km peaking at 20 km with the
+    troposphere's spectrum and phase, in the extinction, the single scattering and the multiple-
+    scattering table, reddens the light at 6 degrees down for any thin column (x up to 0.270 at 0.03
+    against the measured 0.235), since it scatters the sun's reddened light forward, and at 10
+    degrees down x never reaches 0.216 even at a column of 0.10, a volcanic year's; the background
+    column of 0.005 to 0.02 moves x by 0.003 to 0.007. So the aerosol is not the mend. The light
+    scattered more than once is read next.
+
 ## Verdicts
 
 1. **The disc's share is not exactly one on arm64.** Run 44341456796 of `1fc8aca` at 16:57 on
@@ -668,3 +694,49 @@ degrees down to 0.212 where the measured evenings read 0.242 with a spread of 0.
 alone closes x and opens y. The evenings are bluer in x with y held, which a change of the ozone's
 amount does not give, so the cross-section's temperature, the stratosphere's aerosol and the light
 scattered more than once taken alike every way stay untried. The probe is not kept.
+
+The module's session, item 7, the three causes each read alone through `Air.Earth` by scratch runs
+that are not kept, the level light's x and y with the sun at 6, 8, 10 and 12 degrees down, the
+measured evenings' being x 0.235 and y 0.242 at 6 and x 0.216 at 10 with a spread of 0.029.
+
+| Cause, alone | 6 down | 8 down | 10 down | 12 down |
+|---|---|---|---|---|
+| none, `Air.Earth` | 0.249, 0.253 | 0.249, 0.255 | 0.256, 0.262 | 0.262, 0.264 |
+| ozone cross-section at 293 K | 0.249, 0.254 | 0.250, 0.256 | 0.256, 0.262 | 0.262, 0.264 |
+| ozone cross-section at 193 K | 0.249, 0.253 | 0.249, 0.255 | 0.255, 0.261 | 0.261, 0.264 |
+| stratosphere's aerosol, column 0.005 | 0.257, 0.254 | 0.250, 0.253 | 0.254, 0.260 | 0.263, 0.264 |
+| column 0.02 | 0.269, 0.253 | 0.248, 0.248 | 0.249, 0.254 | 0.261, 0.261 |
+| column 0.05 | 0.264, 0.245 | 0.241, 0.240 | 0.241, 0.246 | 0.250, 0.251 |
+| column 0.10 | 0.244, 0.234 | 0.232, 0.235 | 0.234, 0.240 | 0.237, 0.240 |
+| multiple scattering taken at none | 0.271, 0.283 | 0.283, 0.300 | 0.311, 0.331 | 0.344, 0.361 |
+| multiple scattering times 1.5 | 0.242, 0.244 | 0.240, 0.244 | 0.244, 0.247 | 0.249, 0.249 |
+| multiple scattering times 2 | 0.236, 0.237 | 0.234, 0.236 | 0.237, 0.238 | 0.241, 0.239 |
+| multiple scattering's first order by its phase | 0.247, 0.251 | 0.245, 0.250 | 0.248, 0.252 | 0.252, 0.253 |
+
+The cross-section's temperature is not the gap, the 193 to 293 K data of Serdyuchenko and Gorshelev
+moving x and y by 0.001 at most with 550 nm held. The stratosphere's aerosol, a non-absorbing tent
+from 14 to 26 km with the troposphere's spectrum and phase, reddens 6 degrees down for any thin
+column and does not reach 0.216 at 10 down at 0.10, a volcanic year's, so it is not the mend either.
+The light scattered more than once carries most of the twilight's blue, since leaving it out puts x
+at 0.311 at 10 down. Taking its first order by the molecules' and aerosols' phase function toward
+each way in place of alike every way, which is the one change of it that is physics and not a
+factor, lowers x by 0.004 to 0.010 and y by 0.002 to 0.010 and leaves 10 down at 0.248, 0.032 over
+the measured and 0.003 outside its spread, and it moves the noon sky: the suite fails seven, the
+reference scene's figures within half a percent, the sky's tenth of the sun on a level surface and
+the sunset and civil twilight by turbidity, which are the paused noon mends. A factor on the term
+reaches the measured evenings at 2 but is a fit, and moves the day as much.
+
+None closes x alone. The pair to try is the phase-weighted first order with the ozone's column at
+1.2 times, 360 Dobson units where the module has Bruneton's 300:
+
+| Pair | 6 down | 8 down | 10 down | 12 down |
+|---|---|---|---|---|
+| ozone 1.2 times alone | 0.237, 0.238 | 0.238, 0.241 | 0.244, 0.247 | 0.249, 0.248 |
+| phase-weighted first order with ozone 1.2 times | 0.236, 0.236 | 0.234, 0.235 | 0.237, 0.238 | 0.240, 0.237 |
+
+The pair holds x and y within 0.006 of the measured at 6 down and x within 0.021 at 10, but the
+ozone alone at 1.2 times is already inside the spread at the three measured points, so what the pair adds is the
+phase-weighted order, which is a mend of the paused noon sky's. The item stops here for the review's
+word: whether the column of 1.2 times, 360 Dobson units, is taken as the mend with a column read
+against a measured one, or the phase-weighted order is taken out of the pause with the seven tests it
+moves re-pinned.
