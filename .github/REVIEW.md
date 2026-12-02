@@ -1002,3 +1002,54 @@ near-horizon miss as the limit it is.
 The 14 new tests are in `AerialPerspectiveTests`, `README.md` has the `Aerial` row and a section
 of the aerial perspective, and `CHEATSHEET.md` lists the new members. The published column of the
 climbing rows is the march's own reading, since no published figure stands for a way that climbs.
+
+The module's session, the sun's limb and its color at the horizon. `Sun.Limb(radius)` gives the
+disc's luminance at a radius over its mean in each channel by the linear law, one less `u` times
+one less `mu` with `mu` the root of one less the radius squared, divided by one less a third of
+`u`, so the profile's mean over the disc is 1 in each channel and `Sun.At`'s illuminance and color
+stand. `LimbCoefficients` are 0.50, 0.56 and 0.64 in red, green and blue, and read off the
+profile the edge is 0.500, 0.441 and 0.361 of the middle. `Sun.DiscFlattening(elevation)` is the
+seen disc's height over its width from `SkyClock.ApparentAltitude` at the disc's upper and lower
+edges, and `Sun.SeenDiscShare` cuts the ellipse that makes about the apparent middle, so it is a
+half at a true height of 34.5 minutes of arc under, where `DiscShare` has long been none.
+
+What is published and what is not. The linear law and the review's 0.44 of the center in the green
+are the item's, and the green's 0.56 is that figure taken as stated. The red and the blue are my
+own derivation, the green's coefficient scaled by 0.90 and 1.15, the ratios of a gray atmosphere
+in Eddington's form at 5772 K with Planck's law at 610, 540 and 460 nm, read as the linear law
+that has the model's disc mean over its center. I found no published table by wavelength to set
+them against, the papers I read giving the one figure, so the two are a derivation and not a
+measurement, and the same model alone gives some 0.65 in the green, which is why the green is the
+item's. The flattening is the refraction the module already has applied to the disc's two edges,
+and I checked it against Bennett's formula read from the apparent height, within 0.01 from the
+apparent horizon to 5 degrees. The solid angle's share of the light on a level surface is my own
+reading of refraction keeping luminance.
+
+The sunset capture's apparent illuminance and color do not move, and the sheet shows why. With the
+disc half up, at a true height of 34.5 minutes under, the Earth's air gives the seen disc 0.88 lux
+on a level surface against the sky's 767, and the Continental 0.0002 against 618, so the sky's
+level and color stand to a part in a thousand. The disc's middle is 1505 K and its limb 1450 K in
+the Earth's air at the horizon, and the Continental's clamps at 1000 K. I have no published figure
+for the setting sun's color to put against, so I claim none. The lift matters more than the
+flattening where the disc has barely risen. At a true half degree the round disc cut at its true
+height gives 27 lux and the seen disc 44, and at 1 degree the Continental air gives 0.94 and
+1.16.
+
+Held as a flag and not changed. `SceneLight` and `DiscShare` still cut the round disc at its true
+height, so the key light's direct term sets at a true 0.27 degrees under where the seen disc sets
+at 0.575, and the 0.88 lux above is the direct light that leaves out at the apparent sunset. Reading
+`SeenDiscShare` in `SceneLight` is a change to what the engines read, which is the review's to say,
+so I did not make it.
+
+| Reading | Published | Module |
+|---|---|---|
+| Limb of the center, green | 0.44 (the item's) | 0.441 |
+| Limb of the center, red and blue | none found | 0.500 and 0.361 |
+| Flattening, middle seen at the horizon | 0.83 (Bennett) | 0.832 |
+| Flattening, middle truly there | 0.85 (Bennett) | 0.855 |
+| Seen share at a true 34.5 minutes under | 0.5 | 0.50 |
+| Seen disc's lux at that height, Earth | none | 0.88 against the sky's 767 |
+
+The new tests are in `SunTests`, `README.md` has the Sun row and a section of the sun's disc, and
+`CHEATSHEET.md` lists the new members. The published column of the flattening rows is Bennett's
+formula read from the apparent height, and the seen share's is the geometry of a half disc.

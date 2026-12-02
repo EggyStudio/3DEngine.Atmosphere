@@ -22,7 +22,7 @@ module.
 | Type | Gives |
 |---|---|
 | `Air` | The air as data, the planet's radius, the molecules' scattering, the aerosols' extinction and the ozone's absorption with their heights, the ground's albedo, and the transmittance along a way through it. `Air.Earth` is the Earth's air on a clear day, a real column of ozone, 300 Dobson units, which `OzoneColumn` sets in Dobson units for another place and day, `Air.ContinentalAverage` an ordinary day's, and `WithTurbidity` sets its haze |
-| `Sun` | The sun's light outside the air, 133,800 lux in its measured spectrum's color, and `Sun.At`, its lux, color and color temperature at the ground for its height over the horizon, with its disc's size, its luminance and the share of it above the horizon, and `Sun.Through` for a light of another strength or color |
+| `Sun` | The sun's light outside the air, 133,800 lux in its measured spectrum's color, and `Sun.At`, its lux, color and color temperature at the ground for its height over the horizon, with its disc's size, its luminance, the limb's darkening and the disc's flattening at the horizon, and the share of it above the horizon, and `Sun.Through` for a light of another strength or color |
 | `SkyLight` | The sky's luminance along a way and its illuminance on a level surface, the sun's light scattered once and more than once, in candelas a square meter and lux, with the illuminance at the ground read from a table in microseconds |
 | `SkyTables` and `SkyLaneTables` | A made `SkyLight`'s tables as a read-only view, each lane's transmittance, light scattered more than once and ground table with its sizes and axes, the air's coefficients in its bands and the matrix that turns its bands into linear sRGB, for a sky drawn on a GPU |
 | `SceneLight` | The light a scene takes at an hour of a `SkyClock`, the sun's and the moon's at the ground by the share of their discs above the horizon, the sky's lit by each and the night's own on a level surface, the key light's way, and the EV100 an incident meter gives for all of it, and the same light under a `WeatherConditions`'s cloud |
@@ -219,6 +219,27 @@ kilometers the two reads fall in cells of the table too far apart for the quotie
 to 7% of a thing's light a kilometer along a way a degree up in an ordinary day's air, so the
 march is the reading there. Along the ground `Haze` gives the share from the air at the ground
 within 3% of the march's out to some ten kilometers, and fog is `Haze`'s alone.
+
+### The sun's disc
+
+The disc's luminance at a radius `r` of its edge, 0 at its middle and 1 at the edge, is
+`Sun.DiscLuminance` times `Sun.Limb(r)`, in each channel. The law is the linear one, the
+luminance `1 - u (1 - mu)` of the middle's with `mu = sqrt(1 - r^2)`, divided by its mean over the
+disc, `1 - u / 3`, so the profile's mean is 1 in each channel and the disc's light and color on a
+surface stay what `Sun.At` gives. The coefficients `u` are 0.50, 0.56 and 0.64 in red, green and
+blue, the green's edge 0.44 of its middle. An engine that draws the disc by `Limb` takes the
+middle's color a little bluer and the edge's redder than the mean.
+
+The air lifts the disc's lower edge more than its upper, so near the horizon the disc is seen
+flatter than wide. `Sun.DiscFlattening(h)` is the seen height, `ApparentAltitude(h + r) -
+ApparentAltitude(h - r)` for `r` the disc's angular radius, over its width, 0.83 with the middle
+seen at the horizon and round within two thousandths from 30 degrees. Refraction keeps luminance
+and takes solid angle, so the disc's light on a level surface is the round disc's times this
+share, and an engine draws the ellipse at `DiscLuminance`. `Sun.SeenDiscShare(h)` is the share of
+that ellipse above the horizon, which sets when the disc's middle is seen at the horizon and not
+when its true place is. `SceneLight` and `Sun.DiscShare` cut the round disc at its true height, so
+they keep the sun's light in the true terms, and at the apparent sunset the disc's direct light is
+under a lux against a sky's hundreds.
 
 ## Building and testing
 

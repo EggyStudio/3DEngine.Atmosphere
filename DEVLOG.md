@@ -26,8 +26,15 @@ perspective against Haze's Koschmieder law for the Earth's air and the Continent
 left at the visibility, and for a way that climbs what the transmittance table's ratio misses of the
 march by elevation and distance.
 
+![](.github/assets/readings/2026-12-02-item-11-limb-and-flattening.webp)
+The sun's luminance over its disc's mean by radius in each channel with the green's edge at 0.44 of
+its middle, and the disc's height over its width by true height against Bennett's refraction, with
+the direct lux of the disc as the air shows it beside the sky's at the horizon.
+
 Commits that day
 
+- `ce36c5b` The air between the eye and a thing is read from SkyLight.AerialPerspective along the
+  ground and on a way that climbs.
 - `4c9cf7d` The light under a cloud follows its optical depth and whether it is water or ice, with
   the CIE overcast sky given for the dome.
 - `cacf882` The light scattered more than once takes the sun's first scattering weighed by the air's

@@ -41,8 +41,12 @@ float Temperature = 5772f;                               // The sun's effective 
 float AngularDiameter = 0.533f;                          // How wide the sun's disc looks from the earth, in degrees, its mean of 0.533
 Vector3 Outside { get; }                                 // The sun's light outside the air in linear sRGB, its luminance in lux, its color its measured spectrum's
 float SolidAngle { get; }                                // The solid angle of the sun's disc, in steradians, 6.8e-5
+Vector3 LimbCoefficients { get; }                        // The linear limb darkening law's coefficient in each channel of linear sRGB, 0.50 in the red, 0.56 in the green and 0.64 in the blue, the disc's light at a point being 1 - u (1 - cos), the angle taken at the sun's surface, over the center's
 CelestialLight At(Air air, float elevation, float altitude = 0f);  // The sun's light at altitude meters through air, with the sun elevation degrees over the horizon there
 Vector3 DiscLuminance(Air air, float elevation, float altitude = 0f);  // The luminance of the sun's disc in candelas a square meter at altitude meters through air, the sun elevation degrees over the horizon, in linear sRGB whose luminance is the disc's, about 1.3e9 under a high sun
+Vector3 Limb(float radius);                              // The sun's luminance at radius of the disc's, 0 at its middle and 1 at its edge, over the disc's mean in each channel, so DiscLuminance times it is the luminance there
+float DiscFlattening(float elevation, float celsius = 10f, float hectopascals = 1010f);  // How much shorter the sun's disc is than wide, 1 for a round one, with its middle elevation degrees over the horizon, as the air's refraction squeezes it, for air at celsius degrees and hectopascals
+float SeenDiscShare(float elevation, float celsius = 10f, float hectopascals = 1010f);  // The share of the disc as the air shows it above the horizon with its middle truly elevation degrees over it, lifted and flattened as DiscFlattening gives it, from none to all
 float DiscShare(float elevation);                        // The share of the sun's disc above the horizon with its middle elevation degrees over it, from none once its upper edge is down to all once its lower edge is up
 CelestialLight Through(Air air, Vector3 outside, float elevation, float altitude = 0f);  // A light of outside in linear sRGB outside the air, whose luminance is its lux, through air to altitude meters from elevation degrees over the horizon
 
