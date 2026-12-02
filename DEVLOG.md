@@ -41,8 +41,16 @@ The level light by the sun's true height against the published lux, the evenings
 the daylight band, the day's look keyed by the same height, the sun's own temperature, and what the
 seen disc's cut adds to the light at the sunset.
 
+![](.github/assets/readings/2026-12-02-item-14-sunset-and-twilight-level-light.webp)
+The level light at the apparent sunset and the end of civil twilight by ozone column and by the
+weight of the light scattered more than once against the published lux, the light split by order of
+scattering, and seven readings of the candidates against the evenings' bins.
+
 Commits that day
 
+- `03ed1f8` The sunset and twilight level light is split by order of scattering against ozone,
+  weight and haze.
+- `24fda75` The looks by the sun's height are read against the level light and the evenings' bins.
 - `a82052f` The moon's earthshine falls with the earth's phase as a Lambert sphere does, and its
   disc is drawn.
 - `f89307e` The sun's disc is darker and redder at its limb and flatter near the horizon.

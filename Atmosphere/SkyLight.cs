@@ -201,6 +201,9 @@ public sealed class SkyLight
 
     private SkyTables? _tables;
 
+    // The lanes, for a test that reads what each order of scattering gives.
+    internal IReadOnlyList<SkyLane> Lanes => _lanes;
+
     // A reading of every lane, its bands turned into color and summed.
     private Vector3 Combine(Func<SkyLane, Vector3> read)
     {

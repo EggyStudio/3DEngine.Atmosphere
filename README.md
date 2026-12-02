@@ -94,8 +94,15 @@ It stands on these conventions.
   2020 sets it, a visibility of 178 km and a turbidity of 1.09, its day sky a deep blue with a
   tight halo about the sun and its apparent sunset and end of civil twilight within twice the
   published figures. `Air.ContinentalAverage` is an ordinary day's, OPAC's continental
-  average haze, 44 km and 2.39, its sunset and civil twilight within 1.55 times them. A binding
-  with another day's air sets it through `Air.WithTurbidity` and the haze's terms.
+  average haze, 44 km and 2.39, its sunset and civil twilight within 1.55 times them. The clear
+  day's over at those two heights is the sky's light scattered once, 81% of the sunset's 767 lux
+  and 71% of the twilight's 6.66, and neither an ozone column of 300 to 450 Dobson units nor the
+  weight of the light scattered more than once brings both within a quarter of the published
+  figures with the evenings' chromaticity inside its spread, so the haze is the air's lever for
+  those two, the ordinary day's at a turbidity of about 3.2 giving 493 lux at the sunset and
+  4.2 at the twilight. The two bounds stay, since the published figures are compilation figures
+  of an unknown sky and the clear air is not moved for them. A binding with another day's air
+  sets it through `Air.WithTurbidity` and the haze's terms.
 - Illuminance is in lux, luminance in candelas a square meter, a color temperature in kelvin and an
   exposure in EV100 by an incident meter's calibration of 250. The sun gives 133,800 lux outside the
   air, and an engine whose sun is another strength scales what the module returns by its sun's over

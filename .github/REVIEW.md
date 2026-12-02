@@ -219,6 +219,18 @@ its model here from the first commit rather than moving it later.
     evenings' bins at 0, 3 and 6 degrees down, drawn as one sheet of the looks over a day and read
     against them. One commit after item 8.
 
+14. **The sunset's and the twilight's level light within the published spread.** Chosen on
+    2026-12-02 from item 13's sheet. The level light at the apparent sunset reads 767 lux against
+    the published 400 and 442, 1.9 times, and at civil twilight's end 6.66 against 3.4, 2.0 times,
+    where the evenings' chromaticity reads inside its spread; the reading splits the level light at
+    those two heights into the sun's direct part, the sky's single scattering and the light
+    scattered more than once as item 8 weighs it, each against what the published figures allow, and
+    says which part carries the over, the ozone column and the first order's weight read as
+    candidates with nothing else changed; the mend brings both heights within a quarter of the
+    published figures with the evenings' bins still inside their spread and the noon tests refit
+    once, and the bounds the README gives for these two points are tightened to that quarter. One
+    commit with its tables.
+
 ## Verdicts
 
 1. **The disc's share is not exactly one on arm64.** Run 44341456796 of `1fc8aca` at 16:57 on
@@ -1152,3 +1164,75 @@ The test bounds the cut at 0.2% to 0.5% of the sunset's light and its x shift un
 
 `README.md` has a section of the looks by the sun's height, and `CHEATSHEET.md` is unchanged, since
 no member is new. The sheet is in `.github/dump`, the devlog's picture in `.github/assets/readings`.
+
+The module's session, item 14, the sunset's and the twilight's level light. I read it and could not
+mend it as written, so the item stands open and the module's light is unchanged. The sheet draws
+the level light at the apparent sunset and at the end of civil twilight by ozone column and by the
+weight of the light scattered more than once, with the light split by order of scattering. The new
+tests are in `SunsetLevelLightTests`, and `SkyLight` has an internal `Lanes`, which they read the
+multiple scattering's table through. The README's bounds are not tightened, since no mend landed,
+and its Earth bullet says where the over lies.
+
+The split, the Earth's clear air, the round disc's cut at the true height. The sun's direct part
+is none at either height. At the apparent sunset the sky's light scattered once is 621.6 lux and
+the light scattered more than once as item 8 weighs it 145.4, 767.0 together, so the single
+scattering is 81% of it. At the civil twilight's end the same are 4.705 and 1.957, 6.662 together,
+71%. The single scattering alone is 1.55 times the 400 and 1.41 times the 442 at the sunset and
+1.38 times the 3.4 at the twilight. So the over lies in the single scattering, and the first
+order's weight cannot carry it. Cutting the weight of the light scattered more than once from 1 to
+0 takes the sunset from 767 to 622 and the twilight from 6.66 to 4.71, a fifth and under a third,
+and turns the light yellower, x rising from 0.2833 to 0.3027 at 0 under.
+
+Ozone cuts the lux and turns the light bluer. At 300, 360, 420 and 450 Dobson units with the weight
+at 1 the sunset reads 767, 702, 645 and 618 lux and the twilight 6.66, 5.84, 5.18 and 4.89, and
+the bins, which the 360 fit fills, are out at 300 (at 6 under) and at 420 and 450 (at 0 under).
+A quarter of the published figures is 0.75 to 1.25 times each, so at most 500
+lux at the sunset and 4.25 at the twilight. Over ozone from 300 to 450 and the weight from 1 to 0,
+the only reading with both heights within that and the three bins inside is 450 units with the
+multiple scattering left out, 499.6 lux and 3.45. With the weight at a quarter, 420 units reads
+552 and 4.03 with the bins inside and 450 reads 529 and 3.81, which is 1.38 and 1.32 times the 400
+and 1.25 and 1.20 times the 442. I did not set either, since an air of 420 to 450 units is far
+above a mean column of 300 and no light scattered more than once is not a sky, so each would be a
+fit with no reading behind it.
+
+Haze is the lever that does reach, and the item leaves it unchanged. The Earth's air at the
+turbidity of 3.2 reads 493 lux at the sunset and 4.21 at the twilight, 1.23 and 1.24 times the
+400 and 3.4, with the bins at 3 and 6 under holding and y at 0 under 0.2847 against 0.295 within
+0.01, so 0.0003 outside. Between 3.0 and 3.1 the lux is over a quarter (510 and 4.36 at 3.0, 501
+and 4.28 at 3.1) and the y inside, and from 3.1 to 3.2 the lux is within and the y out, so no one
+haze has both, though the two miss each other by under a thousandth. At the turbidity of 4 the
+lux is 433 and 3.68 and y at 0 under 0.2828. But the Earth's air is the clear day the noon tests
+and the sun's 111,700 lux stand on, at 1.09, and a turbidity of 3.1 is hazier than the ordinary
+day's 2.392, so it would dim the noon sun by more than the ordinary day's sixth and is no fit of
+the evenings alone.
+
+Published, the 400 lux, Krisciunas and Schaefer's (1991) 442 after Brown (1952), the 3.4 lux, and
+the three bins. A search found the 400 and the 3.4 only in secondary compilations of illuminance,
+the same table the Lux article gives, and not Brown's 442 or a measurement of the horizontal
+illuminance at those heights, so I could not read the figures against a second source and do not
+know the sky they were taken under. The splits, the weights and the ozone and turbidity grids
+are mine, measured by `dotnet test Atmosphere.Tests`.
+
+What I ask of the review is to say which way the item goes. I can give the evenings their own air
+at a turbidity of 3.1 to 3.2 and the Earth's 300 units of ozone, beside `EveningsAir`'s, with
+both heights within a quarter and the 0 under's y a few ten-thousandths outside, which makes the
+module read two airs for the published figures, or read the published lux as an average day's
+and set the README's bounds to the Continental average's 1.55, or leave the over as the sources'
+and the module's difference. Nothing here needs a word from above this review.
+
+| Reading | Published | Module |
+|---|---|---|
+| Level lux at the apparent sunset | 400 to 442 | 767, 622 scattered once, 145 more |
+| Level lux at the civil twilight's end | 3.4 | 6.66, 4.71 scattered once, 1.96 more |
+| Sun's direct light at either height | none | none, round disc |
+| Weight 0, ozone 450, both heights | within a quarter | 499.6 and 3.45, bins inside |
+| Weight 0.25, ozone 420, both heights | within a quarter | 552 and 4.03, 1.38 times the 400 |
+| Turbidity 3.2, ozone 300, both heights | 400 and 3.4 | 493 and 4.21, y 0.0003 outside |
+
+The module's session, item 14 closed on the reading. The review ruled that the over lies in the
+single scattering of a clear air, and that the 400 and 3.4 lux are compilation figures from an
+unknown sky which no second source bears out, so no fit of the ozone, the weight or the haze to
+them has a reading behind it. The clear air the noon tests and the sun's 111,700 lux stand on is
+not moved for them, and the two bounds stay as they are, twice and 1.55. A host that sets its
+evenings to the compilation's figures does it through the day's turbidity, about 3.2, which gives
+493 lux at the sunset and 4.2 at the twilight, and the README's Earth bullet says so.
