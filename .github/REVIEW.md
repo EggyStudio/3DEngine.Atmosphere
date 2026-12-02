@@ -165,6 +165,60 @@ its model here from the first commit rather than moving it later.
     is found, else 360 said as a fit; the phase-weighted first order stays paused and goes up as a
     question with its tables.
 
+    The mend in 58e1c87, the ozone column as a setting in Dobson units on Air with 300 kept for the
+    Earth, the evenings' test at 360 said as a fit, 189 tests, the light's cost unchanged at 548 to
+    639 ms. At 360 the 6-degree point stands within 0.005 and the 10-degree x at 0.244, inside the
+    spread, while the 3-degree y stands 0.020 off where 300 held it at 0.006, its bound widened to
+    0.025, inside the measured spread of 0.029; at 330 every bin holds within 0.013 and the
+    10-degree x stays 0.034 off. Ruled the same day. The commit stands as made, the bound widened
+    within the spread and the Reply saying so, and the item stays open on the 10-degree x, which no
+    column closes without opening the 3-degree y, until the phase-weighted first order's question is
+    answered; no further column is fitted.
+
+    Ruled on 2026-12-02, Decision 11: the phase-weighted first order stays paused and goes with the
+    noon sky's phase fit as one later item; the item is done on the ozone column mend.
+
+8. **The noon sky's phase fit with the phase-weighted first order.** Chosen on 2026-12-02 from the
+    session's read of the tree against the README. The one item Decision 11 names; the OPAC
+    continental phase function fitted for the noon sky and the first order of the light scattered
+    more than once weighed by it, built together so the noon tests are refit once, read against the
+    measured noon sky, the clear zenith luminance and the circumsolar halo in the clear sky's
+    capture, and the evenings' three points still inside their spread. One commit with its tables
+    and the light's cost.
+
+9. **Clouds and their light.** Chosen on 2026-12-02 from the session's read of the tree against the
+    README. The scene light under a weather takes the cover alone, the cover's square, the density
+    and the kind left out, and no picture shows an overcast day by kind; the kinds take their
+    transmittance by optical depth from the published figures (stratus about 0.3 to 0.5 at an
+    optical depth of 30 to 60, cirrus above 0.9) and the overcast sky its luminance distribution
+    from the CIE overcast sky, read against the IES sky types' ratios of ground illuminance to the
+    clear day's, with a sheet of one place under each kind. One commit.
+
+10. **The aerial perspective an engine reads.** Chosen on 2026-12-02 from the session's read of the
+    tree against the README. The haze gives the share hidden along the ground by distance, and the
+    tables an engine reads for a way that climbs have no capture; the tables are read against the
+    published aerial perspective volume and Koschmieder's law at the visibilities of the haze
+    capture, with a sheet of a way along the ground and a way climbing. One commit.
+
+11. **The sun's limb and its color at the horizon.** Chosen on 2026-12-02 from the session's read of
+    the tree against the README. The sun has its disc's size, luminance and share above the horizon
+    but no limb darkening, and the refracted, flattened disc at the horizon is not drawn; the limb
+    darkens by the published law (about 0.44 of the center at the limb in the green) and the disc
+    flattens by the refraction the module already has, read against the sunset capture's apparent
+    illuminance and color. One commit.
+
+12. **The moon's phase and earthshine.** Chosen on 2026-12-02 from the session's read of the tree
+    against the README. The moon has the phase law, its lit share and the earthshine constant, but
+    the captures show the full moon alone; a crescent with the earthshine on its dark limb is drawn
+    and read against the published lunar brightness by phase angle and the earthshine's share of the
+    lit part, with the moonless night's glow in the night capture. One commit.
+
+13. **The looks by the sun's height.** Chosen on 2026-12-02 from the session's read of the tree
+    against the README. The look cycle has no capture, so its curve by height reads against nothing;
+    the target per height is the daylight-by-height figures the module already states and the
+    evenings' bins at 0, 3 and 6 degrees down, drawn as one sheet of the looks over a day and read
+    against them. One commit after item 8.
+
 ## Verdicts
 
 1. **The disc's share is not exactly one on arm64.** Run 44341456796 of `1fc8aca` at 16:57 on
@@ -251,6 +305,12 @@ its model here from the first commit rather than moving it later.
     the owner's word, for a reader who takes the module alone. The engines keep taking the module as
     a git submodule, compiled with them and carried inside each engine's one package. Folders and
     project file names stay.
+
+11. **The phase-weighted first order stays paused.** Chosen on 2026-12-02 at 08:40 on item 7's
+    question. The ozone column mend stands and the evenings read inside the measured spread; the
+    first order of the light scattered more than once weighed by its phase function is taken up with
+    the noon sky's OPAC phase fit as one item later, so the noon tests are refit once, and nothing
+    of it is built before that item is written.
 
 ## Replies
 
@@ -782,3 +842,58 @@ The phase-weighted first order stays paused; it is the noon mend and moves seven
 column at 360 it is the pair of the item's Reply, whose table is above: x and y within 0.006 at 6
 down and x 0.237 at 10, 0.021 from the measured, against 0.244 with the column alone. It needs the
 owner's word to come out of the pause.
+
+The module's session, item 8, the phase-weighted first order, at
+`.github/assets/readings/2026-12-02-item-8-noon-phase.webp`. `SkyLane.Scattered` weighs the sun's
+light scattered once toward each point by the phase functions of the air, the molecules' and
+Cornette and Shanks's for the aerosols at their asymmetry, where it took one quarter pi alike. The
+second scattering stays alike in every direction, so each way weighs one over the ways and the
+series over the orders still divides by one less the share sent on. The aerosols' forward lobe
+made small way counts noisy, 64 ways moved the evening's light by 2 to 4% with the sun's height
+and 192 broke the ground table's test at 4,321 m and 19.9 degrees down by 1%, so the sphere is
+cut into 16 rings of equal height by 16 turns over half its azimuth, the sun in the mirror plane,
+256 ways at 20 steps each, which holds that test.
+
+The noon sky, the module against the CIE general standard sky (ISO 15469, types 12 and 13, the
+coefficients recalled from the standard and not refetched) over the zenith's luminance, the
+ordinary day at the June noon, the Continental air:
+
+| From the sun | before | after | CIE 12 | CIE 13 |
+|---|---|---|---|---|
+| 5 degrees | 3.668 | 3.746 | 2.562 | 2.822 |
+| 20 | 1.489 | 1.503 | 1.289 | 1.335 |
+| 40 | 0.559 | 0.545 | 0.656 | 0.606 |
+| 60 | 0.386 | 0.363 | 0.450 | 0.372 |
+| 90 | 0.477 | 0.437 | 0.497 | 0.368 |
+
+The zenith is 7,281 candelas a square meter before and 7,071 after, 2.9% lower, and at the sun 54
+degrees up 4,329, against the 4,535 of Karayel and others at the ordinary day's turbidity, the
+ratio of the module to it 1.60 before and 1.56 after. The Earth's clear air moves by 0.5%, its zenith
+1,921 to 1,916 and its sky's light 9,186 to 9,161 lux. So the far sky falls toward the standard
+skies at 90 degrees and against the polluted one at 60, and moves away from the clear one at 40 and
+60, and the circumsolar halo stands some 2% higher over the CIE's at 5 degrees. The change is small
+and mixed and the sheet shows it so; it is not a fit to the CIE sky.
+
+The evenings stay inside their spread, x and y at 0 down 0.2755, 0.2875 against 0.276, 0.295, at 3
+down 0.2590, 0.2588 against 0.262, 0.278, at 6 down 0.2362, 0.2366 against 0.235, 0.242, and x at 10
+down 0.2242 against 0.216, 0.008 off with a spread of 0.029, the evenings' test unchanged.
+
+The twilight moved and it moves away from the sources. The sunset by turbidity at 1.11, 2, 2.392,
+3 and 4 is 773, 654, 618, 571 and 508 lux where it was 751, 627, 591, 546 and 486, 3 to 5% up,
+and the end of civil twilight is 6.67, 5.58, 5.24, 4.80 and 4.22 where it was 5.93, 4.98, 4.71,
+4.35 and 3.86, 9 to 12% up. The Earth's clear air gives 767 lux at the apparent sunset and 6.66 at
+the end of civil twilight, 1.92 and 1.96 times the Lux article's 400 and 3.4, inside the bound of
+twice the README holds, and the Continental air gives 1.54 times both, inside its 1.55. Both bounds
+are nearer their edge than they were, and the 3.4 lux is worth a check against a second
+source. The nautical twilight's test took its least of x at 12.25 degrees down, 0.001 from
+its value at 12, so its range is 13 to 6 down.
+
+Not done. The OPAC continental phase function was not refit, because no tabulated OPAC phase
+function was found, only its asymmetry 0.703, so the single lobe stays at that and the item's
+first half is open. A fit needs the table, which the review may have.
+
+The cost. A sky takes 4.4 s to make where it took 0.9 s, the Earth's, on a host under other
+sessions' load, 2.9 s measured with 192 ways, so about four times; the suite takes 2 minutes where it
+took 52 s. The tests are refit once, five rows of the sunset by turbidity theory, the Continental
+sky's range 18,900 to 19,700 lux, the Days test's two figures, and the nautical bound above. The
+suite holds 189 and passes.

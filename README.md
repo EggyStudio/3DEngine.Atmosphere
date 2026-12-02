@@ -170,6 +170,13 @@ table holds three floats a cell, one a band, row after row. For each lane, the l
   clamp(y / Top, 0, 1)) (rows - 1)` and column `(clamp(cosine, -1, 1) + 1) / 2 (columns - 1)`,
   bilinearly, the next row and column held at the last, first along the column and then the row.
   `Scattered` holds the natural logarithm, read between cells as it is and then raised by `e`.
+- `Scattered` at an altitude and a sun cosine is made over 256 ways, 16 rings of equal area over the
+  sphere by 16 turns about the zenith over half the turn, the sun lying in the plane that mirrors
+  the sphere. Along each way of 20 steps the source of the sun's light scattered once is the
+  molecules' scattering times their phase and the aerosols' scattering times theirs, each at the
+  angle between the way and the sun, times the transmittance toward the sun at the step, in place
+  of one quarter pi alike; the second scattering is alike in every direction, so each way weighs
+  one over the ways, and the light over the ways is divided by one less the share they send on.
 - Each step adds to the light the step's source, the molecules' scattering times their phase and
   the aerosols' scattering times theirs times the transmittance toward the sun, with the sum of the
   two scatterings times `Scattered`, times the light that has come through so far and times the

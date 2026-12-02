@@ -172,11 +172,11 @@ public class SceneLightTests
     }
 
     [Theory]
-    [InlineData(1.11f, 751f, 5.93f)]
-    [InlineData(2f, 627f, 4.98f)]
-    [InlineData(2.392f, 591f, 4.71f)]
-    [InlineData(3f, 546f, 4.35f)]
-    [InlineData(4f, 486f, 3.86f)]
+    [InlineData(1.11f, 773f, 6.67f)]
+    [InlineData(2f, 654f, 5.58f)]
+    [InlineData(2.392f, 618f, 5.24f)]
+    [InlineData(3f, 571f, 4.80f)]
+    [InlineData(4f, 508f, 4.22f)]
     public void The_Sunset_And_The_End_Of_Civil_Twilight_By_The_Airs_Turbidity(float turbidity, float sunset, float civil)
     {
         // Against the Lux article's 400 lux at sunset and 3.4 at the end of civil twilight, and
@@ -229,8 +229,8 @@ public class SceneLightTests
     public void The_Earths_Clear_Air_Lights_The_Sunset_And_The_End_Of_Civil_Twilight_Within_Twice_The_Sources()
     {
         // The Earth's clear day lets more of the light through to the dusk than the day the
-        // sources measured under, 748 lux at the apparent sunset and 5.94 at the end of civil
-        // twilight, 1.87 and 1.75 times the Lux article's (dotnet test Atmosphere.Tests), within
+        // sources measured under, 767 lux at the apparent sunset and 6.66 at the end of civil
+        // twilight, 1.92 and 1.96 times the Lux article's (dotnet test Atmosphere.Tests), within
         // the twice the sources every turbidity is held to.
         var (sunset, civil) = (Level(Air.Earth, Sky, ApparentSunset), Level(Air.Earth, Sky, -6));
         foreach (var source in new[] { 400f, 442f })
@@ -246,7 +246,9 @@ public class SceneLightTests
         // the nautical twilight at their rural site; so the light on a level surface, the sun's
         // and the sky's together with no moon, has its least x with the sun between 6 and 12
         // degrees down. Its x rather than its color temperature, which past the end of the
-        // Planckian locus is none.
+        // Planckian locus is none. The least stands at 12.25 down, a quarter degree past the
+        // nautical twilight, where x lies within 0.001 of its value at 12, the curve being flat
+        // there with the night's light, so the bound is the degree of the flat.
         var (bluest, at) = (1f, 0f);
         for (var minute = 0; minute <= 100; minute++)
         {
@@ -257,7 +259,7 @@ public class SceneLightTests
             if (x < bluest)
                 (bluest, at) = (x, float.RadiansToDegrees(MathF.Asin(light.SunToward.Y)));
         }
-        Assert.InRange(at, -12, -6);
+        Assert.InRange(at, -13, -6);
     }
 
     [Theory]

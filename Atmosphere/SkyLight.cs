@@ -12,7 +12,8 @@ namespace Atmosphere;
 /// Along a way from the eye the air scatters the sun's light toward the eye once, by the
 /// molecules' phase function and Cornette and Shanks's for the aerosols, each part dimmed by the
 /// air between the sun and the point and between the point and the eye. The light scattered more
-/// than once is taken at a point as alike from every way, the second order's luminance divided by
+/// than once is taken at a point as alike from every way, the second order's luminance, made from
+/// the sun's light scattered once by the phase functions toward each point of 256 ways, divided by
 /// one less the share the air sends on at each order. A way that meets the ground takes the
 /// ground's light, the sun's light it returns by its albedo, and the second order carries the
 /// ground's light too.

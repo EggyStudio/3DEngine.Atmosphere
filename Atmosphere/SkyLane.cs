@@ -25,10 +25,12 @@ internal sealed class SkyLane
     // for the bend a haze 2 km deep gives the twilight 14 degrees down, where 64 jumped there.
     internal const int TransmittanceHeights = 32, TransmittanceAngles = 256, ScatterHeights = 32, ScatterAngles = 128;
 
-    // The steps along a way, from the eye and over the 64 ways the light scattered more than once
-    // is gathered from.
+    // The steps along a way, from the eye and over the 256 ways the light scattered more than once
+    // is gathered from, a sixteenth of the sphere's height by a sixteenth of its half turn, which
+    // the aerosols' forward lobe asks, where 64 ways moved the evening's light by 2 to 4% with the
+    // sun's height.
     internal const int ViewSteps = 48;
-    private const int ScatterSteps = 20, ScatterWays = 8;
+    private const int ScatterSteps = 20, ScatterPolar = 16, ScatterAzimuths = 16;
 
     private readonly Vector3[] _transmittance = new Vector3[TransmittanceHeights * TransmittanceAngles];
     // The logarithm of the light scattered more than once.
@@ -293,30 +295,41 @@ internal sealed class SkyLane
         return Air.Top * along * along;
     }
 
-    // The light scattered twice or more at a height with the sun at a cosine with the
-    // zenith, gathered over ways spread evenly over the sphere, each marched in even steps.
+    // The light scattered twice or more at a height with the sun at a cosine with the zenith,
+    // gathered over ways spread evenly over the sphere, each marched in even steps. The sun's
+    // light scattered the first time toward a point turns by the angle between the way and the
+    // sun, by the phase functions of the air, and the second scattering is taken as alike in
+    // every direction.
     private Vector3 Scattered(float altitude, float cosSunZenith)
     {
         var sunToward = new Vector3(MathF.Sqrt(MathF.Max(0, 1 - cosSunZenith * cosSunZenith)), cosSunZenith, 0);
-        const float Isotropic = 1 / (4 * MathF.PI);
         var (second, sent) = (Vector3.Zero, Vector3.Zero);
-        for (int i = 0; i < ScatterWays; i++)
-            for (int j = 0; j < ScatterWays; j++)
+        // The ways are laid evenly over the sphere by their height, a ring of equal areas each, and
+        // the sun lies in the plane through the zenith that is the sphere's mirror, so half the
+        // turn about the zenith gives the same mean as the whole.
+        for (int i = 0; i < ScatterPolar; i++)
+        {
+            var cos = 1 - 2 * (i + 0.5f) / ScatterPolar;
+            var sin = MathF.Sqrt(1 - cos * cos);
+            for (int j = 0; j < ScatterAzimuths; j++)
             {
-                var cos = 1 - 2 * (i + 0.5f) / ScatterWays;
-                var sin = MathF.Sqrt(1 - cos * cos);
-                var turn = 2 * MathF.PI * (j + 0.5f) / ScatterWays;
+                var turn = MathF.PI * (j + 0.5f) / ScatterAzimuths;
                 var way = new Vector3(sin * MathF.Cos(turn), cos, sin * MathF.Sin(turn));
+                var angle = Vector3.Dot(way, sunToward);
                 var (toGround, toTop) = Air.Distances(altitude, cos);
                 var step = (toGround ?? toTop) / ScatterSteps;
+                // The sun's light scattered toward the point along this way turns by the angle
+                // between the way and the sun, so each part of the air gives it by its own phase.
+                var (rayleighPhase, aerosolPhase) = (RayleighPhase(angle), AerosolPhase(Air.AerosolAnisotropy, angle));
                 var (light, onward, through) = (Vector3.Zero, Vector3.Zero, Vector3.One);
                 for (int s = 0; s < ScatterSteps; s++)
                 {
                     var (height, up) = At(altitude, way, (s + 0.5f) * step);
-                    var scattering = Air.RayleighAt(height) + Air.AerosolsAt(height) * Air.AerosolAlbedo;
+                    var (rayleigh, aerosol) = (Air.RayleighAt(height), Air.AerosolsAt(height) * Air.AerosolAlbedo);
+                    var scattering = rayleigh + aerosol;
                     var extinction = Air.ExtinctionAt(height);
                     var span = Span(extinction, step);
-                    light += through * scattering * TransmittanceAt(height, Vector3.Dot(up, sunToward)) * Isotropic * span;
+                    light += through * (rayleigh * rayleighPhase + aerosol * aerosolPhase) * TransmittanceAt(height, Vector3.Dot(up, sunToward)) * span;
                     onward += through * scattering * span;
                     through *= Exp(-extinction * step);
                 }
@@ -326,10 +339,12 @@ internal sealed class SkyLane
                     var sunZenith = Vector3.Dot(up, sunToward);
                     light += through * TransmittanceAt(0, sunZenith) * MathF.Max(sunZenith, 0) * Air.GroundAlbedo / MathF.PI;
                 }
-                // Each way's share of the sphere times the phase function alike everywhere, 1 / N.
-                second += light / (ScatterWays * ScatterWays);
-                sent += onward / (ScatterWays * ScatterWays);
+                // Each way's share of the sphere, and the second scattering's phase alike
+                // everywhere, 1 / (4 pi), which the sphere's 4 pi cancels.
+                second += light / (ScatterPolar * ScatterAzimuths);
+                sent += onward / (ScatterPolar * ScatterAzimuths);
             }
+        }
         return second / (Vector3.One - sent);
     }
 

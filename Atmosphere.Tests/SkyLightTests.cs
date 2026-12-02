@@ -13,7 +13,7 @@ public class SkyLightTests
     [Fact]
     public void The_Clear_Sky_Is_Blue_Overhead_And_Brighter_Toward_The_Horizon()
     {
-        // The clear day's zenith is 1,921 candelas a square meter with its blue three and a half
+        // The clear day's zenith is 1,916 candelas a square meter with its blue three and a half
         // times its red, and its horizon six times as bright; an ordinary day's haze makes the
         // zenith 4,506 and the horizon 1.3 times that (dotnet test Atmosphere.Tests).
         var sun = SunAt(54);
@@ -32,7 +32,7 @@ public class SkyLightTests
     {
         // 9,200 lux at 54 degrees against the sun's 90,400 on the level through the clear day's
         // air, and through an ordinary day's haze, which scatters more of the sun's light into the
-        // sky, 20,100 against 76,200, a quarter.
+        // sky, 19,300 against 76,200, a quarter.
         var sun = Sun.At(Air.Earth, 54);
         var level = sun.Illuminance * MathF.Sin(float.DegreesToRadians(54));
         var sky = Colorimetry.Luminance(Sky.Illuminance(SunAt(54)));
@@ -40,13 +40,13 @@ public class SkyLightTests
         Assert.InRange(sky, 9_000, 9_400);
         var ordinary = Sun.At(Air.ContinentalAverage, 54).Illuminance * MathF.Sin(float.DegreesToRadians(54));
         Assert.InRange(ordinary, 75_400, 76_900);
-        Assert.InRange(Colorimetry.Luminance(Skies.ContinentalAverage.Illuminance(SunAt(54))), 19_700, 20_500);
+        Assert.InRange(Colorimetry.Luminance(Skies.ContinentalAverage.Illuminance(SunAt(54))), 18_900, 19_700);
     }
 
     [Fact]
     public void The_Sky_Darkens_Past_Sunset()
     {
-        // The zenith with the sun 3 degrees down is some 23 candelas a square meter against 1,921
+        // The zenith with the sun 3 degrees down is some 23 candelas a square meter against 1,916
         // with it 54 degrees up, and with it 18 down a ten millionth of the dusk's (dotnet test
         // Atmosphere.Tests), the bounds below no source's but the orders of magnitude between them.
         var day = Colorimetry.Luminance(Sky.Luminance(Vector3.UnitY, SunAt(54)));
@@ -178,8 +178,8 @@ public class SkyLightTests
         var sun = Sun.At(Air.Earth, 54);
         Assert.Equal(111_690f, sun.Illuminance, 111_690f * 0.005f);
         Assert.Equal(5_292f, sun.Temperature, 5_292f * 0.005f);
-        Assert.Equal(9_186f, Colorimetry.Luminance(Sky.Illuminance(SunAt(54))), 9_186f * 0.005f);
-        Assert.Equal(1_921f, Colorimetry.Luminance(Sky.Luminance(Vector3.UnitY, SunAt(54))), 1_921f * 0.005f);
+        Assert.Equal(9_161f, Colorimetry.Luminance(Sky.Illuminance(SunAt(54))), 9_161f * 0.005f);
+        Assert.Equal(1_916f, Colorimetry.Luminance(Sky.Luminance(Vector3.UnitY, SunAt(54))), 1_916f * 0.005f);
     }
 
     [Theory]

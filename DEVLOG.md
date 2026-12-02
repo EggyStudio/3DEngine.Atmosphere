@@ -6,6 +6,21 @@ under `.github/assets/readings` as WebP files named by their day, each on the da
 the notes written beside them as Markdown files named the same way. A line under Done names the item
 of .github/REVIEW.md or .github/REVIEW-ARCHIVE.md and the commit that closed it.
 
+## 2026-12-02
+
+![](.github/assets/readings/2026-12-02-item-8-noon-phase.webp)
+The ordinary day's noon sky over its zenith's by the angle from the sun, before and after the sun's
+light scattered once is weighed by its phase, against the CIE standard clear and polluted clear
+skies, with the lux, the zenith, the evening's color and the table's cost, the curves nearly one and
+the far sky's change toward the CIE.
+
+## 2026-11-30
+
+Commits that day
+
+- `58e1c87` The air takes its ozone column as a setting in Dobson units, 300 kept for the Earth, and
+  the twilight test reads the measured evenings with 360.
+
 ## 2026-11-22
 
 ![](.github/assets/readings/2026-11-22-sky-by-time.webp)
