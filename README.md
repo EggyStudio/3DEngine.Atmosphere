@@ -264,6 +264,22 @@ toward the lit limb and a hard terminator, the lit part at `LitLuminance` and th
 earthshine. The lit luminance rises again beyond about 150 degrees, where the fit's lit share is
 clamped, so the lit part and the contrast are read to there.
 
+### The looks by the sun's height
+
+`LookCycle.Day()` keys a look at the sun's true height in degrees and works out the looks between
+the two keys about any other, holding the end looks beyond them. The keys are a design, and no
+published figure stands for them, so the tests state where the look follows the light and where
+it does not. From 30 degrees down to the key at 2 the look's red over its blue rises with the
+sun's own light, whose temperature falls from some 5,000 K to 2,281 K. The sun and the sky's light
+on a level surface is not so warm, its temperature lowest at about 10 degrees, 5,469 K, and 7,203
+K by 2 degrees where the sky's blue has overtaken the sun's red, so the look's warmth at 2 degrees
+is a grade over what the sun's own surfaces show. From 6 degrees under to 18 the look cools as the
+light's chromaticity falls. The light the look is read against is the module's, its daylight
+inside the 5,500 to 6,500 K the figures state from 20 degrees up and its evenings' air within the
+bins of Spitschan and others (2016), the 360 DU ozone column of `EveningsAir` a fit to those bins.
+`SceneLight` cuts the sun's disc at its true height, which leaves out the seen disc's 0.88 lux at
+the apparent sunset, a share of 0.1% of the 767 lux there that moves the light's x by 0.0003.
+
 ## Building and testing
 
 The tests take the checks every module keeps from the Tools module, a git submodule under

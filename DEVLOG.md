@@ -36,8 +36,15 @@ The moon's lit part and its dark part by phase angle against the moonless night'
 between them in magnitudes against the published band, and the disc drawn at five phase angles at
 two exposures, the earthshine on its dark part read gray in the second.
 
+![](.github/assets/readings/2026-12-02-item-13-looks-by-height.webp)
+The level light by the sun's true height against the published lux, the evenings' chromaticity and
+the daylight band, the day's look keyed by the same height, the sun's own temperature, and what the
+seen disc's cut adds to the light at the sunset.
+
 Commits that day
 
+- `a82052f` The moon's earthshine falls with the earth's phase as a Lambert sphere does, and its
+  disc is drawn.
 - `f89307e` The sun's disc is darker and redder at its limb and flatter near the horizon.
 - `ce36c5b` The air between the eye and a thing is read from SkyLight.AerialPerspective along the
   ground and on a way that climbs.

@@ -1099,3 +1099,56 @@ where the lit share is clamped, so the sheet and the table read the lit part to 
 The new tests are in `MoonTests`, `README.md` has the Moon row and a section of the moon's phase
 and earthshine, and `CHEATSHEET.md` lists the new members. The sheet is in `.github/dump`, the
 devlog's picture in `.github/assets/readings`.
+
+The module's session, the looks by the sun's height. The sheet draws the level light by the sun's
+true height against the published lux, the evenings' chromaticity and the daylight band, the day's
+`LookCycle` keyed by the same height, the sun's own temperature, and what the seen disc's cut adds
+to the light at the sunset. The new tests are in `LookByHeightTests`, with no change to the
+library, since the look cycle and `SceneLight` read as they were.
+
+Published, the daylight at 5,500 to 6,500 K from 20 degrees up, the 400 lux at the apparent sunset
+and Krisciunas and Schaefer's (1991) 442, the 3.4 lux at the end of civil twilight, and the three
+bins of Spitschan, Aguirre, Brainard and Sweeney (2016). The Earth's air reads 767 lux at the
+apparent sunset and 6.66 at the civil twilight's end, 1.9 and 2.0 times those, as the sheets
+before left them. `EveningsAir`, the 360 DU ozone column, is a fit to the bins, and it reads x
+and y of 0.2755 and 0.2875, 0.2590 and 0.2588, 0.2362 and 0.2366 against 0.276 and 0.295,
+0.262 and 0.278, 0.235 and 0.242, inside the bins' bounds at 0 and 6 under and the 3 under's. The
+daylight reads
+5,572 K at 20 degrees and 5,845 K overhead, inside the band. The look's keys are mine, a design,
+and I found no published figure to read them against, so the look reads unread, and what the
+sheet and the tests give is its direction against the light.
+
+The look follows the sun's own light and not the level light in the evening. From 30 degrees down
+to the key at 2 the look's red over its blue rises from 1.00 to 1.20 as the sun's temperature
+falls from 4,982 K to 2,281 K. The level light, the sun's and the sky's on a level surface, is
+warmest at about 10 degrees, 5,469 K, and by 2 degrees the sky's blue has made it 7,203 K, so the
+key at 2 degrees warms a scene whose sun-facing surfaces are warm and whose level light is not.
+That is a grade and not a reading of the level light, and I left it. From 6 under to 18 the look
+cools, its red over blue from 0.86 to 0.83, as the light's x falls from 0.2475 to 0.2214, so the
+two agree in direction there. The night key is a design as well.
+
+The seen disc's cut from item 11, read at the apparent sunset. At a true 34.5 minutes of arc under
+the round disc gives none and the seen disc's half gives 0.88 lux, on the 767 lux of the sky, 0.1%.
+Putting it in moves the light's x by 0.0003, y by 0.0001 and its temperature from 9,439 K to 9,410
+K. The cut matters most a little above, from 0 to 1 degree, where the seen disc gives 9.8 lux at 0
+and 119 at 1, moving x by 0.0022 at 0 and by 0.0027 at 0.5, 8,879 K
+to 8,608 K there, and 433 lux at 2 degrees on 2,401 moving x by 0.0016. Those shifts are small
+against the bins' bounds of 0.01 and 0.025, so no reading of the evenings' chromaticity changes by
+it, and the look's own steps across those degrees are larger. The 0.88 and the other seen lux are
+item 11's own derivation, not a published figure. `SceneLight` still cuts the round disc, and
+reading `SeenDiscShare` there is a change to what the engines read, which is the review's to say.
+The test bounds the cut at 0.2% to 0.5% of the sunset's light and its x shift under 0.0015.
+
+| Reading | Published | Module |
+|---|---|---|
+| Daylight, 20 degrees up and over | 5,500 to 6,500 K | 5,572 K to 5,845 K |
+| Level light lux at the apparent sunset | 400 to 442 | 767 |
+| Level light lux at the civil twilight's end | 3.4 | 6.66 |
+| Evenings' x, y at 0 under | 0.276, 0.295 | 0.2755, 0.2875 |
+| Evenings' x, y at 3 under | 0.262, 0.278 | 0.2590, 0.2588 |
+| Evenings' x, y at 6 under | 0.235, 0.242 | 0.2362, 0.2366 |
+| Look by height | none found | design, red over blue 1.00 to 1.20 at 2 |
+| Seen disc's cut at the apparent sunset | none | 0.88 lux, x by 0.0003 |
+
+`README.md` has a section of the looks by the sun's height, and `CHEATSHEET.md` is unchanged, since
+no member is new. The sheet is in `.github/dump`, the devlog's picture in `.github/assets/readings`.
