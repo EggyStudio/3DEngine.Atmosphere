@@ -1053,3 +1053,49 @@ so I did not make it.
 The new tests are in `SunTests`, `README.md` has the Sun row and a section of the sun's disc, and
 `CHEATSHEET.md` lists the new members. The published column of the flattening rows is Bennett's
 formula read from the apparent height, and the seen share's is the geometry of a half disc.
+
+The module's session, the moon's phase and earthshine. The moon had its phase law and its
+earthshine constant but the earthshine did not fall with the earth's phase as a lit earth's light
+does, and the dark part of a half moon was too bright. `Moon.EarthPhaseFunction(phaseAngle)` is
+the phase function of a Lambert sphere, `((pi - b) cos b + sin b) / pi` for the earth's phase `b`,
+one when the earth is full and 1/pi at the half moon, and `EarthshineLuminance` is the constant's
+share of the full moon's lit part times it. The old law, the earth's lit share, put the dark part
+of the half moon at 0.195 cd/m2, 1.57 times the Lambert law's 0.124. `Moon.DiscLuminance(phaseAngle,
+x, y)` draws the disc, the lit part at `LitLuminance` and the rest at the earthshine, with a hard
+terminator, and the sheet draws it at five phase angles at two exposures with the moonless night's
+glow under it. The earthshine at 135 degrees is some 1,300 times that glow.
+
+What is published and what is mine. Published, and read in the papers named. The Krisciunas and
+Schaefer fit of the lit part, whose coefficients I checked against the Xinglong paper's equation 3.
+The Lambert phase function of the earth, from Pallé and others (2016), who call the earth very
+roughly Lambertian to 120 degrees of phase. The earthshine of 14.9 magnitudes a square arcsecond
+at an earth phase of 90 degrees, and the 8 to 12 magnitudes between it and the moonshine over
+earth phases 30 to 140, which Bazzon and others (2013) quote from Montañés-Rodríguez and others
+(2007). Mine. The earthshine constant of 8e-5, from a full earth of 8.6e-4 steradian at some
+12,800 cd/m2 giving about 11 lux on the moon against the sun's 133,800. The 1.08e5 cd/m2 for 0
+magnitudes a square arcsecond that turns the module's luminance into the papers' magnitudes. The
+hard terminator. And the reading of the papers' figures as a mean over the dark part, which they
+give for patches of the highlands. I did not read Danjon's, Qiu's (2003) or Pallé's (2003)
+earthshine, the BBSO files returning an error page, so no published share of the crescent's
+earthshine is set against the module's.
+
+The half moon's dark part reads 14.85 magnitudes a square arcsecond against the 14.9, within the
+test's tenth of a magnitude, where the old law read 14.36. The contrast of the lit part over the
+dark is not within the published band at both ends, 13.0 magnitudes at a phase angle of 40 and 7.4
+at 150 against the 8 to 12, a magnitude wide at the first and six tenths at the second, and at 90
+degrees it is 9.6 against the published more than about 10. I take that as the patches' and the
+means' difference and have not shown it. The lit luminance rises again past about 150 degrees,
+where the lit share is clamped, so the sheet and the table read the lit part to there.
+
+| Reading | Published | Module |
+|---|---|---|
+| Earth's phase function at the half moon | 1/pi, Lambert (Pallé 2016) | 0.318 |
+| Dark part at 90 degrees, mag a square arcsecond | 14.9 (Bazzon 2013) | 14.85 |
+| Contrast, 40 to 150 degrees | 8 to 12 mag | 13.0 to 7.4 |
+| Contrast at 90 degrees | more than about 10 mag | 9.6 |
+| Earthshine share of the full lit part | none found | 8e-5, derived |
+| Dark part at 135 degrees over the night's glow | none | 0.295 over 2.26e-4 cd/m2 |
+
+The new tests are in `MoonTests`, `README.md` has the Moon row and a section of the moon's phase
+and earthshine, and `CHEATSHEET.md` lists the new members. The sheet is in `.github/dump`, the
+devlog's picture in `.github/assets/readings`.

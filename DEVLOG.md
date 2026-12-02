@@ -31,8 +31,14 @@ The sun's luminance over its disc's mean by radius in each channel with the gree
 its middle, and the disc's height over its width by true height against Bennett's refraction, with
 the direct lux of the disc as the air shows it beside the sky's at the horizon.
 
+![](.github/assets/readings/2026-12-02-item-12-moon-phase-earthshine.webp)
+The moon's lit part and its dark part by phase angle against the moonless night's glow, the contrast
+between them in magnitudes against the published band, and the disc drawn at five phase angles at
+two exposures, the earthshine on its dark part read gray in the second.
+
 Commits that day
 
+- `f89307e` The sun's disc is darker and redder at its limb and flatter near the horizon.
 - `ce36c5b` The air between the eye and a thing is read from SkyLight.AerialPerspective along the
   ground and on a way that climbs.
 - `4c9cf7d` The light under a cloud follows its optical depth and whether it is water or ice, with

@@ -49,13 +49,55 @@ public static class Moon
     /// degrees, the most at a new moon, when the moon sees the earth full, and none when full.
     /// </summary>
     /// <remarks>
+    /// <para>
     /// A full earth seen from the moon is a disc of 8.6e-4 steradians sending back some 0.3 of the
     /// sunlight it takes, a luminance near 12,800 candelas a square meter against the 133,800 lux
     /// of the sun, so it lights the moon with some 11 lux, 8e-5 of the sun's light there, and the
-    /// moon's dark part shows that share of the full moon's luminance, falling as the earth's lit
-    /// share, one less the moon's, falls.
+    /// moon's dark part shows that share of the full moon's luminance.
+    /// </para>
+    /// <para>
+    /// The earth's light falls as its phase does, by the phase function of a Lambert sphere, one
+    /// when it is full and 1/pi, a third, when it is half, which Pallé and others take for the
+    /// earth's own between its phase angles of 0 and 120 degrees (2016). The earth's lit share,
+    /// which falls to a half there, would leave the dark part 1.6 times as bright at the half moon
+    /// as the 14.9 magnitudes a square arcsecond Bazzon and others quote for the earthshine there
+    /// (2013), a figure the Lambert law's third gives within a tenth of a magnitude.
+    /// </para>
     /// </remarks>
-    public static float EarthshineLuminance(float phaseAngle) => EarthshineShare * LitLuminance(0) * (1f - LitShare(phaseAngle));
+    public static float EarthshineLuminance(float phaseAngle) => EarthshineShare * LitLuminance(0) * EarthPhaseFunction(phaseAngle);
+
+    /// <summary>
+    /// The share of the earth's full light that the earth gives the moon when the moon is at a
+    /// phase angle of <paramref name="phaseAngle"/> degrees, a Lambert sphere's phase function at
+    /// the earth's phase angle, 180 less the moon's, one when the moon is new and none when full.
+    /// </summary>
+    public static float EarthPhaseFunction(float phaseAngle)
+    {
+        var earth = float.DegreesToRadians(180f - Math.Clamp(MathF.Abs(phaseAngle), 0, 180));
+        return Math.Max(((MathF.PI - earth) * MathF.Cos(earth) + MathF.Sin(earth)) / MathF.PI, 0);
+    }
+
+    /// <summary>
+    /// The luminance in candelas a square meter of the moon's disc outside the air at a point
+    /// (<paramref name="x"/>, <paramref name="y"/>) of it, in units of the disc's radius with +x
+    /// toward the lit limb and +y up the page, at a phase angle of <paramref name="phaseAngle"/>
+    /// degrees, the lit part's <see cref="LitLuminance"/> where the sun lights it, the dark
+    /// part's <see cref="EarthshineLuminance"/> where it does not, and 0 off the disc.
+    /// </summary>
+    /// <remarks>
+    /// The disc is a sphere seen from the earth, lit where its surface faces the sun, so the
+    /// terminator is an ellipse of the disc's height and half the width the phase leaves, and the
+    /// lit part covers <see cref="LitShare"/> of the disc. The lit part is taken as one luminance,
+    /// where the moon's own is brighter toward its limb than a Lambert sphere's, and the terminator
+    /// is hard, where the real one is softened by the lunar mountains.
+    /// </remarks>
+    public static float DiscLuminance(float phaseAngle, float x, float y)
+    {
+        var depth = 1 - x * x - y * y;
+        if (depth < 0) return 0;
+        var angle = float.DegreesToRadians(Math.Clamp(MathF.Abs(phaseAngle), 0, 180));
+        return x * MathF.Sin(angle) + MathF.Sqrt(depth) * MathF.Cos(angle) > 0 ? LitLuminance(phaseAngle) : EarthshineLuminance(phaseAngle);
+    }
 
     /// <summary>
     /// The share of the full moon's luminance the moon's dark part shows by a full earth's light.

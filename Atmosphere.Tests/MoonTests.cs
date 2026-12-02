@@ -75,8 +75,68 @@ public class MoonTests
     public void The_Earth_Lights_The_New_Moons_Dark_Part_By_8e_5_Of_The_Full_Moons_Luminance_And_None_When_Full()
     {
         Assert.Equal(8e-5f, Moon.EarthshineLuminance(180) / Moon.LitLuminance(0), 1e-7f);
-        Assert.Equal(4e-5f, Moon.EarthshineLuminance(90) / Moon.LitLuminance(0), 1e-7f);
         Assert.Equal(0f, Moon.EarthshineLuminance(0), 1e-9f);
+    }
+
+    [Fact]
+    public void The_Earths_Phase_Function_Is_A_Lambert_Spheres_One_Third_At_The_Half_Moon()
+    {
+        // The sphere's law, (sin b + (pi - b) cos b) / pi at the earth's phase angle b, is 1 at 0,
+        // 1/pi at 90 degrees and 0 at 180, and falls the whole way between.
+        Assert.Equal(1f, Moon.EarthPhaseFunction(180), 1e-6f);
+        Assert.Equal(1 / MathF.PI, Moon.EarthPhaseFunction(90), 1e-6f);
+        Assert.Equal(0f, Moon.EarthPhaseFunction(0), 1e-6f);
+        Assert.Equal(0.7554f, Moon.EarthPhaseFunction(135), 1e-3f);
+        var before = 0f;
+        for (var angle = 1f; angle <= 180; angle++)
+        {
+            var share = Moon.EarthPhaseFunction(angle);
+            Assert.True(share >= before, $"at {angle} degrees");
+            before = share;
+        }
+    }
+
+    [Fact]
+    public void The_Half_Moons_Dark_Part_Is_14_9_Magnitudes_A_Square_Arcsecond_As_Bazzon_And_Others_Quote()
+    {
+        // At 90 degrees the dark part is 0.124 candelas a square meter, 14.85 magnitudes in V with
+        // 1.08e5 candelas a square meter for 0 magnitudes a square arcsecond, against the 14.9
+        // quoted for the earthshine at the half moon, 400 to 700 nm (dotnet test Atmosphere.Tests).
+        var magnitude = -2.5f * MathF.Log10(Moon.EarthshineLuminance(90) / 1.08e5f);
+        Assert.Equal(14.9f, magnitude, 0.1f);
+        // The dark part of a crescent at 135 degrees, 0.295, is 1,300 times the moonless night's
+        // glow of 2.26e-4, so the glow does not hide it.
+        Assert.True(Moon.EarthshineLuminance(135) > 1000 * Night.SkyLuminance);
+    }
+
+    [Fact]
+    public void The_Moons_Disc_Is_Lit_By_The_Phases_Share_And_Dark_Beyond_The_Terminator()
+    {
+        const float step = 0.004f;
+        foreach (var angle in new[] { 0f, 45, 90, 135, 180 })
+        {
+            var (on, lit) = (0f, 0f);
+            var light = 0f;
+            for (var x = -1f; x <= 1; x += step)
+                for (var y = -1f; y <= 1; y += step)
+                {
+                    var luminance = Moon.DiscLuminance(angle, x, y);
+                    if (luminance == 0) continue;
+                    on++;
+                    light += luminance;
+                    if (luminance == Moon.LitLuminance(angle)) lit++;
+                }
+            Assert.Equal(Moon.LitShare(angle), lit / on, 2e-3f);
+            // The disc's light over its solid angle is the moon's illuminance and the dark part's.
+            var expected = Moon.LitLuminance(angle) * Moon.LitShare(angle) + Moon.EarthshineLuminance(angle) * (1 - Moon.LitShare(angle));
+            Assert.Equal(expected, light / on, expected * 5e-3f);
+        }
+        Assert.Equal(0, Moon.DiscLuminance(90, 1.01f, 0));
+        Assert.Equal(0, Moon.DiscLuminance(90, 0.8f, 0.8f));
+        // The lit limb is on the +x side and the dark on the -x, whose edge shows the earthshine.
+        Assert.Equal(Moon.LitLuminance(135), Moon.DiscLuminance(135, 0.9f, 0));
+        Assert.Equal(Moon.EarthshineLuminance(135), Moon.DiscLuminance(135, -0.9f, 0));
+        Assert.Equal(Moon.EarthshineLuminance(135), Moon.DiscLuminance(135, 0, 0));
     }
 
     [Fact]

@@ -29,7 +29,7 @@ module.
 | `CloudLight` | The share of the clear day's light a full deck of cloud passes by its optical depth and whether it is water or ice, which `SceneLight` takes under a `WeatherConditions`'s cloud, and the CIE overcast sky's luminance over the dome with the zenith's luminance for a ground illuminance |
 | `Aerial` | What `SkyLight.AerialPerspective` gives for a thing seen at a distance along a way, the sky's light the air between adds and the share of the thing's light that comes through, in linear sRGB |
 | `Haze` | The air near the ground between the eye and what it sees, the share of a thing's light that comes through a distance and the share hidden, clear and in a `WeatherConditions`'s fog, and the visibility by Koschmieder's law |
-| `Moon` and `Night` | The moon's light by its phase and height, redder than the sun's by the lunar disc's reflectance, its disc's size and luminance and the earthshine on its dark part, and a moonless sky's luminance, illuminance and color with the Milky Way's band over it |
+| `Moon` and `Night` | The moon's light by its phase and height, redder than the sun's by the lunar disc's reflectance, its disc's size and luminance, the earthshine on its dark part by the earth's phase and the disc drawn lit and dark, and a moonless sky's luminance, illuminance and color with the Milky Way's band over it |
 | `Stars` and `Star` | The Bright Star Catalogue's 9,096 stars, their places, magnitudes and colors, and a star's illuminance and luminance by its magnitude |
 | `Thunderstorm` | A storm's lightning about a place at a `WeatherConditions`'s rate of strikes, each placed, timed and flickered from the storm's seed, with the flash's light at a distance and the thunder's delay by the air's temperature, each strike a `LightningStrike`, and a `LightningFlash`, one strike's flicker made once from its seed |
 | `Colorimetry` | Linear sRGB's luminance and a black body's color, to and from its temperature |
@@ -240,6 +240,29 @@ that ellipse above the horizon, which sets when the disc's middle is seen at the
 when its true place is. `SceneLight` and `Sun.DiscShare` cut the round disc at its true height, so
 they keep the sun's light in the true terms, and at the apparent sunset the disc's direct light is
 under a lux against a sky's hundreds.
+
+### The moon's phase and its earthshine
+
+The moon's lit part, `Moon.LitLuminance`, is the phase fit's illuminance over the disc's solid
+angle times the lit share, and the dark part is the earth's light, `Moon.EarthshineLuminance`.
+That light is the full earth's, `EarthshineShare` of the full moon's lit part, times
+`Moon.EarthPhaseFunction`, the phase function of a Lambert sphere, one when the earth is full and
+a third at the half moon, which Pallé and others take for the earth's own between phase angles of
+0 and 120 degrees (2016). The earth's lit share in its place gave a dark part 1.6 times as bright
+at the half moon. The test reads 14.85 magnitudes a square arcsecond in V against the 14.9 that
+Bazzon and others quote from Montañés-Rodríguez and others (2007, 2013), and the lit part over the
+dark is 7.4 to 13.0 magnitudes from 150 degrees to 40, a wider span than the 8 to 12 that
+Montañés-Rodríguez and others report there, by a magnitude at the near end and six tenths at the far.
+
+The share of 8e-5 is the module's own derivation, a full earth of 8.6e-4 steradian at some 12,800
+candelas a square meter, about 11 lux on the moon against the sun's 133,800, and the conversion
+from the published magnitudes takes 1.08e5 candelas a square meter for 0 magnitudes a square
+arcsecond. The published patches are highland ones, where the module's figures are means over the
+dark part, and the earthshine and crescent figures of Danjon and of Qiu and others (2003) were not
+read. `Moon.DiscLuminance(phaseAngle, x, y)` is the disc a sphere lit from one side shows, with +x
+toward the lit limb and a hard terminator, the lit part at `LitLuminance` and the rest at the
+earthshine. The lit luminance rises again beyond about 150 degrees, where the fit's lit share is
+clamped, so the lit part and the contrast are read to there.
 
 ## Building and testing
 
