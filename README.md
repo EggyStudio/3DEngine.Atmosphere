@@ -27,6 +27,7 @@ module.
 | `SkyTables` and `SkyLaneTables` | A made `SkyLight`'s tables as a read-only view, each lane's transmittance, light scattered more than once and ground table with its sizes and axes, the air's coefficients in its bands and the matrix that turns its bands into linear sRGB, for a sky drawn on a GPU |
 | `SceneLight` | The light a scene takes at an hour of a `SkyClock`, the sun's and the moon's at the ground by the share of their discs above the horizon, the sky's lit by each and the night's own on a level surface, the key light's way, and the EV100 an incident meter gives for all of it, and the same light under a `WeatherConditions`'s cloud |
 | `CloudLight` | The share of the clear day's light a full deck of cloud passes by its optical depth and whether it is water or ice, which `SceneLight` takes under a `WeatherConditions`'s cloud, and the CIE overcast sky's luminance over the dome with the zenith's luminance for a ground illuminance |
+| `Aerial` | What `SkyLight.AerialPerspective` gives for a thing seen at a distance along a way, the sky's light the air between adds and the share of the thing's light that comes through, in linear sRGB |
 | `Haze` | The air near the ground between the eye and what it sees, the share of a thing's light that comes through a distance and the share hidden, clear and in a `WeatherConditions`'s fog, and the visibility by Koschmieder's law |
 | `Moon` and `Night` | The moon's light by its phase and height, redder than the sun's by the lunar disc's reflectance, its disc's size and luminance and the earthshine on its dark part, and a moonless sky's luminance, illuminance and color with the Milky Way's band over it |
 | `Stars` and `Star` | The Bright Star Catalogue's 9,096 stars, their places, magnitudes and colors, and a star's illuminance and luminance by its magnitude |
@@ -196,6 +197,28 @@ march toward the moon with each lane's `Moon(phaseAngle)` in place of `Sun`, the
 term multiplied by `Moon` over `Sun` band by band, and is added to the sun's. The sun's disc is apart, as
 `Sun.DiscLuminance` gives it, and the ground's other rows give `SkyLight.GroundIlluminance` at those
 altitudes.
+
+### Aerial perspective
+
+The air between the eye and a thing a distance `L` along the way `v` adds its own light and takes
+a share of the thing's, `SkyLight.AerialPerspective`, which an engine draws the far scene through
+as Hillaire's 2020 paper holds it in its volume by distance along each way of the frustum. The
+thing is seen as its light times the share `through` plus the air's `light`. Both come of the march
+above with `D` replaced by the smaller of `L` and the way's length to the ground or the top of the
+air, the ground's light left out: `light` is the sum of the march's light over the lanes as the
+sky's luminance is, and `through` the product of the march's `e^(-x l)` over the steps, each lane's
+`Sun` times it turned by `ToLinearSrgb`, summed, and divided by the same sum without it, a
+negative channel held at 0.
+
+A way that climbs by at least ten degrees and goes a kilometer or more has the share without the
+march. Its start is at altitude `h` with the cosine `m` with the zenith, and its end at the
+point `p = (0, R + h, 0) + v L` with altitude `|p| - R` and cosine `(v . p) / |p|`. The share from
+the start to the end is the `Transmittance` table read at the start over the table read at the
+end, in each lane, and is held within 1.5% of the march's. Closer to the horizon and over the first
+kilometers the two reads fall in cells of the table too far apart for the quotient, which errs by up
+to 7% of a thing's light a kilometer along a way a degree up in an ordinary day's air, so the
+march is the reading there. Along the ground `Haze` gives the share from the air at the ground
+within 3% of the march's out to some ten kilometers, and fog is `Haze`'s alone.
 
 ## Building and testing
 

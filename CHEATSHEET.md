@@ -52,6 +52,7 @@ Air Air { get; }                                         // The air the sky is m
 int GroundRowsMade { get; }                              // How many of the ground table's 13 rows are made, which PrepareGround and a first reading near an altitude make
 SkyTables Tables { get; }                                // The sky's tables as a read-only view, for an engine that draws the sky on a GPU and repeats Luminance's arithmetic there, its README section "Drawing the sky on a GPU" saying how each is read
 Vector3 Luminance(Vector3 view, Vector3 sunToward, float altitude = 0f);  // The sky's luminance in candelas a square meter along view from altitude meters, with the sun toward sunToward, both with +Y up, in linear sRGB whose luminance is the sky's
+Aerial AerialPerspective(Vector3 view, Vector3 sunToward, float altitude, float distance);  // The air's part in the way a thing is seen distance meters along view from altitude meters, the sky's own light between the eye and the thing and the share of the thing's light that comes through, with the sun toward sunToward, both ways with +Y up
 Vector3 Illuminance(Vector3 sunToward, float altitude = 0f);  // The illuminance in lux the sky gives a level surface at altitude meters, with the sun toward sunToward, in linear sRGB whose luminance is the lux, the sun's own light apart
 Vector3 GroundIlluminance(Vector3 lightToward, float altitude = 0f);  // The illuminance in lux the sky gives a level surface altitude meters above the ground with the light that lights it toward lightToward, as Illuminance gives it within 1%, read from a table in microseconds where the sum takes hundredths of a second
 void PrepareGround(float lowest, float highest);         // Makes the ground table's rows about the altitudes from lowest to highest meters, so a reading in that span afterward makes none, a fifth of a second to most of a second a row by the processor's cores
@@ -148,6 +149,12 @@ class CloudLight                                         // What a cloud does to
 float Transmittance(float opticalDepth, float cloudBase);  // The share of the clear day's global light, the sun's and the sky's on a level surface, that a full deck of opticalDepth passes, where a deck based at cloudBase meters is water below 4,000 and ice above 6,000
 float OvercastLuminance(float elevation);                // The CIE overcast sky's luminance at elevation degrees over the horizon as a share of the zenith's, from a third at the horizon to 1 overhead
 float OvercastZenithLuminance(float groundIlluminance);  // The zenith's luminance, in candelas a square meter, of an overcast sky that gives groundIlluminance lux on a level surface
+
+record struct Aerial                                     // The air's part in the way a thing is seen at a distance, the reading of AerialPerspective, the sky's own light between the eye and the thing and the share of the thing's light that comes through, in linear sRGB
+Aerial(Vector3 Light, Vector3 Through);
+Vector3 Light { get; init; }                             // The luminance in candelas a square meter the air between adds, the sky's light scattered toward the eye over the distance
+Vector3 Through { get; init; }                           // The share of the thing's light that comes through the air over the distance, in each channel, 1 for none and 0 for all
+Vector3 Over(Vector3 luminance);                         // A thing of luminance candelas a square meter seen through the air, its light times Through plus Light
 
 class Haze                                               // The air near the ground between the eye and what it sees, clear and in fog, as the share of a thing's light that comes through a distance and the share the air hides, in linear sRGB, and as the visibility in meters
 float Contrast = 3.912f;                                 // The optical depth at which a black thing's contrast against the horizon falls to 2%, the eye's threshold, 3.912, by which Koschmieder's law turns an extinction into a visibility

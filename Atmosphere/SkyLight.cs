@@ -66,6 +66,48 @@ public sealed class SkyLight
         Combine(lane => lane.Luminance(view, sunToward, altitude));
 
     /// <summary>
+    /// The air's part in the way a thing is seen <paramref name="distance"/> meters along
+    /// <paramref name="view"/> from <paramref name="altitude"/> meters, the sky's own light between
+    /// the eye and the thing and the share of the thing's light that comes through, with the sun
+    /// toward <paramref name="sunToward"/>, both ways with +Y up.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The thing is seen as its light times <see cref="Aerial.Through"/> plus
+    /// <see cref="Aerial.Light"/>, as the aerial perspective volume of Hillaire's 2020 paper holds
+    /// it by distance along each way of a camera's frustum. The light is <see cref="Luminance"/>'s
+    /// march stopped at the distance, with no ground's light, and the share is the march's
+    /// transmittance, the sun's spectrum through the air in each channel as
+    /// <see cref="Air.Transmittance"/> gives it to the top.
+    /// </para>
+    /// <para>
+    /// The share is turned from bands into channels as the sun's light is, so where the air hides
+    /// nearly all of a thing's light a blue channel's can fall a little under 0, which is held at
+    /// 0. A distance past where the way meets the ground or leaves the air is taken as that far,
+    /// and a negative one as none. Along the ground the round planet lifts a level way, 2.5
+    /// km in 178, into thinner air than <see cref="Haze"/> takes it through, which reads the air at
+    /// the ground alone, so past some ten kilometers this keeps more of a thing's light.
+    /// </para>
+    /// </remarks>
+    /// <exception cref="ArgumentException">
+    /// <paramref name="view"/> or <paramref name="sunToward"/> has no length or is not a number.
+    /// </exception>
+    public Aerial AerialPerspective(Vector3 view, Vector3 sunToward, float altitude, float distance)
+    {
+        var (light, through, white) = (Vector3.Zero, Vector3.Zero, Vector3.Zero);
+        for (var lane = 0; lane < _lanes.Length; lane++)
+        {
+            var read = _lanes[lane].Aerial(view, sunToward, altitude, distance);
+            var sun = _bands.LaneSun(lane);
+            light += _bands.ToLinearSrgb(lane, read.Light);
+            through += _bands.ToLinearSrgb(lane, sun * read.Through);
+            white += _bands.ToLinearSrgb(lane, sun);
+        }
+        var share = through / white;
+        return new Aerial(light, Vector3.Max(share, Vector3.Zero));
+    }
+
+    /// <summary>
     /// The illuminance in lux the sky gives a level surface at <paramref name="altitude"/> meters,
     /// with the sun toward <paramref name="sunToward"/>, in linear sRGB whose luminance is the lux,
     /// the sun's own light apart.

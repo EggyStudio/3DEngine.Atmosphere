@@ -102,6 +102,27 @@ internal sealed class SkyLane
         sunToward = Way(sunToward, nameof(sunToward));
         var (toGround, toTop) = Air.Distances(altitude, view.Y);
         var distance = toGround ?? toTop;
+        var (light, through) = March(view, sunToward, altitude, distance);
+        var sky = Vector3.Zero;
+        if (toGround is { } ground)
+        {
+            // The ground sends back its albedo of the light on it alike every way, the sun's on a
+            // level surface and the sky's, which its table gives in lux, so a way below the
+            // horizon at dusk shows the ground the sky lights, not black.
+            var (_, up) = At(altitude, view, ground);
+            var sunZenith = Vector3.Dot(up, sunToward);
+            light += through * TransmittanceAt(0, sunZenith) * MathF.Max(sunZenith, 0) * Air.GroundAlbedo / MathF.PI;
+            var lit = new Vector3(MathF.Sqrt(MathF.Max(0, 1 - sunZenith * sunZenith)), sunZenith, 0);
+            sky = through * GroundIlluminance(lit) * Air.GroundAlbedo / MathF.PI;
+        }
+        return light * _sun + sky;
+    }
+
+    // The sky's light along view out to distance meters, in the lane's bands for a sun of 1 outside
+    // the air, and the share of a thing's light that comes through those meters, the march of
+    // Luminance without the ground's light.
+    private (Vector3 Light, Vector3 Through) March(Vector3 view, Vector3 sunToward, float altitude, float distance)
+    {
         var cosAngle = Vector3.Dot(view, sunToward);
         var (rayleighPhase, aerosolPhase) = (RayleighPhase(cosAngle), AerosolPhase(Air.AerosolAnisotropy, cosAngle));
         var (light, through) = (Vector3.Zero, Vector3.One);
@@ -116,19 +137,19 @@ internal sealed class SkyLane
                 + (rayleigh + aerosol) * ScatteredAt(height, sunZenith);
             (light, through) = Step(light, through, source, Air.ExtinctionAt(height), far - near);
         }
-        var sky = Vector3.Zero;
-        if (toGround is { } ground)
-        {
-            // The ground sends back its albedo of the light on it alike every way, the sun's on a
-            // level surface and the sky's, which its table gives in lux, so a way below the
-            // horizon at dusk shows the ground the sky lights, not black.
-            var (_, up) = At(altitude, view, ground);
-            var sunZenith = Vector3.Dot(up, sunToward);
-            light += through * TransmittanceAt(0, sunZenith) * MathF.Max(sunZenith, 0) * Air.GroundAlbedo / MathF.PI;
-            var lit = new Vector3(MathF.Sqrt(MathF.Max(0, 1 - sunZenith * sunZenith)), sunZenith, 0);
-            sky = through * GroundIlluminance(lit) * Air.GroundAlbedo / MathF.PI;
-        }
-        return light * _sun + sky;
+        return (light, through);
+    }
+
+    // The sky's light between the eye and a thing distance meters along view, in the lane's bands
+    // for a sun of the lane's, and the share of the thing's light that comes through, the way
+    // ending at the ground or the top of the air where the distance runs past it.
+    public (Vector3 Light, Vector3 Through) Aerial(Vector3 view, Vector3 sunToward, float altitude, float distance)
+    {
+        view = Way(view, nameof(view));
+        sunToward = Way(sunToward, nameof(sunToward));
+        var (toGround, toTop) = Air.Distances(altitude, view.Y);
+        var (light, through) = March(view, sunToward, altitude, Math.Clamp(distance, 0, toGround ?? toTop));
+        return (light * _sun, through);
     }
 
     // The illuminance in lux the sky gives a level surface at altitude meters,

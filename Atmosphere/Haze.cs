@@ -19,8 +19,10 @@ namespace Atmosphere;
 /// <para>
 /// A thing at a distance is seen with its light times <see cref="Transmittance"/>, and the share
 /// the air hides, <see cref="Share"/>, is filled by the air's own light, which an engine takes from
-/// its sky toward the horizon. The figures are for a way along the ground; a way that climbs
-/// through the air is <see cref="Air.Transmittance"/>'s. Rain and snow add nothing here,
+/// its sky toward the horizon. The figures are for a way along the ground, the air at the ground
+/// all the way, which holds to some ten kilometers before the planet's curve lifts a level way into
+/// thinner air; a way that climbs, and a longer one along the ground, is
+/// <see cref="SkyLight.AerialPerspective"/>'s, in clear air. Rain and snow add nothing here,
 /// since the weather's presets carry their fog with them.
 /// </para>
 /// </remarks>

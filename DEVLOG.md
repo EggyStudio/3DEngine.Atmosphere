@@ -20,8 +20,16 @@ overcast sky's luminance over the zenith's by height, and one place at a sun 54 
 each kind of cloud, from a veil of cirrus that leaves nearly all of it to a thunderstorm that leaves
 a sixteenth.
 
+![](.github/assets/readings/2026-12-02-item-10-aerial-perspective.webp)
+The share of a thing's light the air passes along the ground by distance, the march of the aerial
+perspective against Haze's Koschmieder law for the Earth's air and the Continental, with what is
+left at the visibility, and for a way that climbs what the transmittance table's ratio misses of the
+march by elevation and distance.
+
 Commits that day
 
+- `4c9cf7d` The light under a cloud follows its optical depth and whether it is water or ice, with
+  the CIE overcast sky given for the dome.
 - `cacf882` The light scattered more than once takes the sun's first scattering weighed by the air's
   phase functions over 256 ways, the tests are refit to the noon sky and twilight that follow, and a
   sheet sets the noon sky against the CIE standard skies.

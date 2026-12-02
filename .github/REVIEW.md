@@ -950,3 +950,55 @@ any published figure, so the ratios under them are as good as those are.
 
 The suite's existing cloud tests hold unchanged at the default depth, the new ones are in
 `CloudLightTests`, and `README.md` and `CHEATSHEET.md` carry `CloudLight`.
+
+The module's session, item 10, the aerial perspective an engine reads, at
+`.github/assets/readings/2026-12-02-item-10-aerial-perspective.webp`. `SkyLight.AerialPerspective`
+gives, for a way from an altitude and a distance along it, an `Aerial` of the sky's own light
+between the eye and the thing and the share of the thing's light that comes through, and
+`Aerial.Over` sees a luminance through them as the luminance times the share plus the light. It is
+the march `SkyLight.Luminance` runs, 48 steps with the square law, stopped at the distance with
+the ground's light left out and the march's transmittance kept, and `Luminance` takes its light and
+its transmittance from the same private march, so its numbers do not move and the suite holds. A
+distance past where the way meets the ground or leaves the air is that far, a negative one is none,
+and the share's blue channel, which turning bands into channels can leave a little under 0 where
+the air hides nearly all of a thing, is held at 0.
+
+What is published and what is not. Hillaire's 2020 paper holds the air's part as a volume over a
+camera's frustum, the in-scatter and the transmittance by distance along each way, and a thing
+is seen as its light times the transmittance plus the in-scatter. That form is published. I did
+not compare numbers with the paper's volume, since the module's march and the volume are the same
+truncated integral, so the match is a matter of construction and not a measurement. Koschmieder's
+law, a contrast of 2% at the visibility with the extinction 3.912 over it, is published, and the
+visibilities are the module's own airs', 178 km for the Earth's and 44 km for the Continental, which
+`Haze` already derives. The reading of a way that climbs by the transmittance table, the table at
+the way's start over the table at its end in each lane, is my own derivation, and so are its
+tolerances.
+
+Along the ground, the march against `Haze` in the green channel. The hidden share is within 2% of
+`Haze`'s to 10 km, 0.201 against 0.197 for the Earth's air and 0.595 against 0.588 for the
+Continental. At its visibility the Continental air leaves 0.0196 of a thing's light where
+Koschmieder's law says 0.0200. The Earth's air at 178 km leaves 0.0405, twice the 0.0200, since
+the round planet lifts a level way 2.5 km into thinner air in that far and `Haze` reads the
+air at the ground alone. The march is the truer of the two there, and `Haze`'s remarks and the
+README say that its figures hold to some ten kilometers. Fog is `Haze`'s alone, since
+`AerialPerspective` takes no weather.
+
+On a way that climbs, the table ratio against the march in the Continental air. At 10 degrees and
+more and at a kilometer and more it holds within 1.5% of the march, 0.011 at worst in the green. Near
+the horizon it does not. At 1 degree and a kilometer the ratio gives 0.845 where the march gives
+0.914, a miss of 0.069 of a thing's light, and at 1 degree 5 km it is 0.022 over, which looks like the
+table's grid in height and zenith and is not traced further; the sheet shows both. So the README gives the ratio for an
+engine whose way is 10 degrees or more up and the march for any other, and a test holds the
+near-horizon miss as the limit it is.
+
+| Way | Distance | Reading | Published | Module |
+|---|---|---|---|---|
+| Ground, Continental | 44.2 km | Share through | 0.0200 | 0.0196 |
+| Ground, Earth | 178.2 km | Share through | 0.0200 | 0.0405 |
+| Ground, Continental | 10 km | Hidden share | 0.588 (`Haze`) | 0.595 |
+| Climbing 1 degree | 1 km | Table ratio | 0.914 (march) | 0.845 |
+| Climbing 30 degrees | 1 km | Table ratio | 0.922 (march) | 0.922 |
+
+The 14 new tests are in `AerialPerspectiveTests`, `README.md` has the `Aerial` row and a section
+of the aerial perspective, and `CHEATSHEET.md` lists the new members. The published column of the
+climbing rows is the march's own reading, since no published figure stands for a way that climbs.
