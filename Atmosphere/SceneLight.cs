@@ -105,8 +105,11 @@ public sealed record SceneLight(CelestialLight Sun, Vector3 SunToward, Celestial
     /// <para>
     /// Kasten and Czeplak's relations of 1980 for the light at the ground under a cover of N
     /// eighths, from Hamburg's ten years of hourly readings, take the global light, direct and
-    /// diffuse on a level surface together, as the clear sky's times 1 - 0.75 (N / 8)^3.4, a
-    /// quarter of it under a full cover, and the diffuse share of it as 0.3 + 0.7 (N / 8)^2. The
+    /// diffuse on a level surface together, as the clear sky's times 1 - (1 - T) (N / 8)^3.4, and
+    /// the diffuse share of it as 0.3 + 0.7 (N / 8)^2. Their T is a quarter, and here it is the
+    /// deck's own, <see cref="CloudLight.Transmittance"/> of its optical depth and base, which is
+    /// a quarter at the depth of 100 unset and less under a thicker deck, more under a thinner
+    /// and nearly all under a veil of ice. The
     /// clear share here is the clear sky's own at the light's height, where their 0.3 is a mean
     /// over the day, and it climbs to all of the light by the cover's square as theirs does.
     /// </para>
@@ -114,8 +117,9 @@ public sealed record SceneLight(CelestialLight Sun, Vector3 SunToward, Celestial
     /// The sky keeps its clear part where it is uncovered, and the cloud adds the rest of the
     /// diffuse light in the color of the clear day's whole light, sun and sky, which the cloud
     /// scatters alike in every channel. The moon's light and the night's own are dimmed by the
-    /// same relations. The cloud's density and kind are left out, the cover alone setting the
-    /// light.
+    /// same relations. The beam through the gaps is the cover's own, one less its square, and
+    /// its share of the light follows the deck's depth only through the global light it takes
+    /// part of. The shape of an overcast sky over the dome is <see cref="CloudLight"/>'s.
     /// </para>
     /// </remarks>
     /// <exception cref="ArgumentOutOfRangeException">
@@ -132,7 +136,7 @@ public sealed record SceneLight(CelestialLight Sun, Vector3 SunToward, Celestial
         var (direct, skyLux) = (Colorimetry.Luminance(sun + moon), Colorimetry.Luminance(SkyIlluminance));
         var whole = direct + skyLux;
         if (cover <= 0 || whole <= 0) return this;
-        var under = whole * (1 - 0.75f * MathF.Pow(cover, 3.4f));
+        var under = whole * (1 - ((1 - CloudLight.Transmittance(weather.CloudOpticalDepth, weather.CloudBase)) * MathF.Pow(cover, 3.4f)));
         var clearShare = skyLux / whole;
         // The direct part as the clear direct share times one less the cover's square, so a full
         // cover leaves exactly none on every processor.

@@ -144,6 +144,11 @@ WeatherConditions Copy();                                // A copy, to change wi
 WeatherConditions Lerp(WeatherConditions from, WeatherConditions to, float share);  // The weather part of the way from one set of conditions to another, each number that far between the two
 WeatherConditions Of(WeatherPreset preset);              // The conditions a preset names
 
+class CloudLight                                         // What a cloud does to the light under it, the share of the clear day's light a deck passes by its optical depth and kind, and the CIE overcast sky's luminance over the dome
+float Transmittance(float opticalDepth, float cloudBase);  // The share of the clear day's global light, the sun's and the sky's on a level surface, that a full deck of opticalDepth passes, where a deck based at cloudBase meters is water below 4,000 and ice above 6,000
+float OvercastLuminance(float elevation);                // The CIE overcast sky's luminance at elevation degrees over the horizon as a share of the zenith's, from a third at the horizon to 1 overhead
+float OvercastZenithLuminance(float groundIlluminance);  // The zenith's luminance, in candelas a square meter, of an overcast sky that gives groundIlluminance lux on a level surface
+
 class Haze                                               // The air near the ground between the eye and what it sees, clear and in fog, as the share of a thing's light that comes through a distance and the share the air hides, in linear sRGB, and as the visibility in meters
 float Contrast = 3.912f;                                 // The optical depth at which a black thing's contrast against the horizon falls to 2%, the eye's threshold, 3.912, by which Koschmieder's law turns an extinction into a visibility
 float FogVisibility = 80f;                               // The visibility in meters of the thickest fog, at Fog 1

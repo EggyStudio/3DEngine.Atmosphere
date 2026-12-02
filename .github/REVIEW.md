@@ -897,3 +897,56 @@ sessions' load, 2.9 s measured with 192 ways, so about four times; the suite tak
 took 52 s. The tests are refit once, five rows of the sunset by turbidity theory, the Continental
 sky's range 18,900 to 19,700 lux, the Days test's two figures, and the nautical bound above. The
 suite holds 189 and passes.
+
+The module's session, item 9, clouds and their light, at
+`.github/assets/readings/2026-12-02-item-9-clouds.webp`. The cloud's density sets the light
+under it. `CloudLight.Transmittance` gives the share of the clear day's global light that a full
+deck passes by its optical depth, 1 over 1 plus k times the depth, and `SceneLight.Under` takes
+it where it took the fixed three quarters, so the global light under a cover is the clear day's
+times 1 minus (1 minus that share) times the cover to the 3.4, Kasten and Czeplak's form with the
+deck's own figure in place of their mean. The beam through the gaps, one less the cover's square,
+and the full cover's exact none are as they were. The kind is read from the base. A deck based
+under 4,000 m is water with k at 0.03 and one over 6,000 m is ice with k at 0.01, the weight
+between them running linearly, the stratus fraction and the heaps leaving the figure alone since
+the gaps of heaps are already the cover's.
+
+What is published and what is not. The two-stream form 1 over 1 plus 0.75 (1 minus g) times the
+depth is published and gives 0.23 at a depth of 30 for droplets at g of 0.85, darker than the
+item's range. The two ks are set, not taken from a measurement. The water k of 0.03 is the one
+that returns Kasten and Czeplak's quarter at the module's default depth of 100, and it gives
+0.526 at 30 and 0.357 at 60, a hair over the item's 0.3 to 0.5 at 30. The ice k of 0.01 is the
+one that gives the item's above 0.9 for the Hazy preset's depth of 10, 0.909. Both figures of the
+item are taken as given, because the primary source of them, a PDF of 2004, would not load, and
+no second source for either was found. The IES sky types' ratios of ground illuminance to the
+clear day's were searched for and not found in a readable form, so the sheet reads against
+Kasten and Czeplak's quarter alone and the IES half is open. The WMO's heights for the cirrus,
+which set the base's range, are from memory and not refetched.
+
+The CIE overcast sky is added as `CloudLight.OvercastLuminance`, Moon and Spencer's one plus two
+sin h over three, a third at the horizon and 1 at the zenith, with `OvercastZenithLuminance`, 9 E
+over 7 pi, which the test checks by summing the dome over a level surface to 1 part in a thousand.
+`SceneLight` carries one illuminance and not a dome, so nothing draws it yet; an engine draws its
+overcast sky from it.
+
+One place at a sun 54 degrees up, the Earth's sky, 99,520 lux clear, the level light under each
+preset over it, with the fixed three quarters before:
+
+| Kind | Cover | Depth | Share | Ratio | Before | Lux |
+|---|---|---|---|---|---|---|
+| Few clouds | 0.30 | 80 | 0.294 | 0.988 | 0.987 | 98,350 |
+| Partly cloudy | 0.50 | 124 | 0.212 | 0.925 | 0.929 | 92,090 |
+| Hazy, cirrus | 0.35 | 10 | 0.909 | 0.997 | 0.979 | 99,270 |
+| Drizzle | 0.90 | 41.6 | 0.445 | 0.612 | 0.476 | 60,910 |
+| Overcast | 1.00 | 57.2 | 0.368 | 0.368 | 0.250 | 36,640 |
+| Rain | 1.00 | 102.4 | 0.246 | 0.246 | 0.250 | 24,440 |
+| Storm | 1.00 | 232 | 0.126 | 0.126 | 0.250 | 12,500 |
+| Thunderstorm | 1.00 | 484 | 0.064 | 0.064 | 0.250 | 6,410 |
+
+The Overcast preset is brighter by about half a stop than it was, 13.84 EV100 against 13.26 for
+Rain, since its depth of 57.2 is a thinner deck than the 100 that gave the quarter; the sunny 16
+rule's two stops down is the default depth's. The storms are darker, a thunderstorm at 6,400 lux
+against a clear 99,500. The depths of the presets are the module's own and were not checked against
+any published figure, so the ratios under them are as good as those are.
+
+The suite's existing cloud tests hold unchanged at the default depth, the new ones are in
+`CloudLightTests`, and `README.md` and `CHEATSHEET.md` carry `CloudLight`.

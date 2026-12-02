@@ -14,6 +14,18 @@ light scattered once is weighed by its phase, against the CIE standard clear and
 skies, with the lux, the zenith, the evening's color and the table's cost, the curves nearly one and
 the far sky's change toward the CIE.
 
+![](.github/assets/readings/2026-12-02-item-9-clouds.webp)
+The share of the clear day's light a full deck of water or ice passes by optical depth, the CIE
+overcast sky's luminance over the zenith's by height, and one place at a sun 54 degrees up under
+each kind of cloud, from a veil of cirrus that leaves nearly all of it to a thunderstorm that leaves
+a sixteenth.
+
+Commits that day
+
+- `cacf882` The light scattered more than once takes the sun's first scattering weighed by the air's
+  phase functions over 256 ways, the tests are refit to the noon sky and twilight that follow, and a
+  sheet sets the noon sky against the CIE standard skies.
+
 ## 2026-11-30
 
 Commits that day
